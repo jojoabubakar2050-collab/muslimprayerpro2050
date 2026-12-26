@@ -1,6 +1,6 @@
 {
   "name": "Muslim Prayer Pro",
-  "short_name": "Prayer Pro",
+  "short_name": "Muslim Prayer Pro",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
@@ -8,16 +8,16 @@
   "theme_color": "#0f5132",
   "icons": [
     {
-      "src": "icon.png",
+      "src": "received_2169065540667353.jpeg",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "type": "image/jpeg",
+      "purpose": "any"
     },
     {
-      "src": "icon.png",
+      "src": "received_2169065540667353.jpeg",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "type": "image/jpeg",
+      "purpose": "any"
     }
   ]
 }
