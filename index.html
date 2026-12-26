@@ -1,0 +1,1879 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>MUSLIM PRAYER PRO</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{font-family:Inter,sans-serif;margin:0;background:#01332f;color:#fff;padding:38px 0 82px}
+#splash{position:fixed;inset:0;z-index:99;background:linear-gradient(180deg,#2b1055,#0b3b5e,#065f5b);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:.4s}
+#bar{position:fixed;top:0;left:0;right:0;z-index:50;background:#00b35c;text-align:center;padding:9px;font-weight:700;font-size:14px}
+.card{margin:14px;background:#0a453f;border:1px solid #1d6a61;border-radius:20px;padding:18px;cursor:pointer}
+.muted{color:#b9d6d0}.sec{margin:20px 16px 6px;font-size:21px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px 6px;padding:14px;text-align:center;font-size:11px;line-height:1.25}
+.grid span{display:block}
+.row{display:flex;align-items:center;gap:10px;padding:10px 16px;font-weight:600}.row .t{margin-left:auto}
+.row input{width:20px;height:20px;accent-color:#00c853}.active{background:#0a453f;border:1.5px solid #00b35c;border-radius:14px;margin:2px 12px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#01332f;border-top:1px solid #14554e;display:flex;justify-content:space-around;padding:7px 0 8px;text-align:center;font-size:11px;color:#9dbcb6;z-index:5}
+nav span{display:block}nav .on{color:#00e676;font-weight:700}
+.head{background:#02463f;padding:16px;font-size:19px;font-weight:700}.head button{background:none;border:none;color:#fff;font-size:24px}
+.search,.sel{width:calc(100% - 28px);margin:12px 14px;padding:13px;border-radius:14px;background:#0a453f;color:#fff;border:1px solid #1d6a61;font-family:inherit}
+.sel{width:100%;margin:8px 0 0}.btn{background:#00b35c;color:#fff;border:none;padding:12px 22px;border-radius:999px;font-weight:700;font-family:inherit}
+.btn2{background:#01332f;color:#00e676;border:1px solid #1d6a61;padding:12px 20px;border-radius:999px;font-weight:700;font-family:inherit}
+.ar{font-family:Amiri,serif;text-align:right;line-height:2}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:4px}.day{padding:8px 0;font-weight:700}.day small{display:block;color:#8fb3ac}.selDay{background:#00b35c;border-radius:20px}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px}.name{background:#0a453f;border:1px solid #1d6a61;border-radius:16px;padding:16px;text-align:center}
+#compass{width:290px;height:290px;margin:22px auto;border-radius:50%;position:relative;background:radial-gradient(circle,#0a453f 58%,#01332f 59%);border:3px solid #e8c766;box-shadow:0 0 30px #0008}
+#dial{position:absolute;inset:0;transition:transform .15s linear}
+.dir{position:absolute;font-weight:800;font-size:20px}.tick{position:absolute;left:50%;top:8px;width:2px;height:14px;background:#b9d6d0;transform-origin:50% 137px}
+#needle{position:absolute;left:50%;top:50%;width:6px;height:118px;margin-left:-3px;transform-origin:50% 0;transition:transform .15s linear;z-index:3}
+#needle:before{content:"";position:absolute;left:50%;top:-118px;transform:translateX(-50%);border-left:16px solid transparent;border-right:16px solid transparent;border-bottom:118px solid #00e676}
+#kaabaIcon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) translateY(-108px);font-size:42px;line-height:1;z-index:4;transition:transform .15s linear}
+#compassMsg{display:none;margin:12px auto 0;max-width:340px;padding:12px 14px;border-radius:14px;background:#3a2f0b;border:1px solid #e8c766;color:#ffe9a8;line-height:1.5;text-align:left}
+#centerDot{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;border-radius:50%;background:#e8c766;z-index:5;border:3px solid #01332f}
+.statGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 14px}
+.stat{background:#0a453f;border:1px solid #1d6a61;border-radius:18px;padding:16px 8px;text-align:center}
+.stat b{font-size:24px;color:#00e676;display:block}
+.progress{height:14px;background:#01332f;border-radius:999px;overflow:hidden;margin-top:10px}
+.progress div{height:100%;background:#00e676;border-radius:999px;transition:.3s}
+.chip{border:1px solid #1d6a61;background:#01332f;color:#fff;padding:9px 12px;border-radius:999px;font-weight:700;font-family:inherit;font-size:13px}
+.chip.on{background:#00b35c;border-color:#00b35c}
+.fastDay{padding:11px 0;border-radius:14px;background:#01332f;border:1px solid #1d6a61;font-weight:700}
+.fastDay.done{background:#00b35c}.fastDay.today{outline:2px solid #e8c766}
+.mpIcon{display:inline-flex;align-items:center;justify-content:center;color:#fff;box-shadow:inset 0 -8px 16px #0003,0 4px 10px #0005;vertical-align:middle}
+.mpIcon svg{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.grid .mpIcon{width:44px;height:44px;border-radius:14px}.grid .mpIcon svg{width:28px;height:28px}
+.row .mpIcon{width:34px;height:34px;border-radius:11px}.row .mpIcon svg{width:22px;height:22px}
+.card .mpIcon{width:40px;height:40px;border-radius:13px;margin-right:10px}.card .mpIcon svg{width:26px;height:26px}
+nav .mpIcon{width:38px;height:38px;border-radius:12px}nav .mpIcon svg{width:24px;height:24px}
+.mpIcon.small{width:38px;height:38px;border-radius:12px}.mpIcon.small svg{width:24px;height:24px}
+.mpIcon.big{width:110px;height:140px;border-radius:6px;background:#006b4f!important;box-shadow:inset 0 0 0 3px #006b4f,inset 0 0 0 5px #fff}.mpIcon.big svg{width:92px;height:92px;fill:#fff;stroke:none}
+</style></head><body>
+<div id="splash"><div id="splashLogo"></div><h1>MUSLIM PRAYER PRO</h1></div>
+<div id="bar">Loading prayer</div>
+
+<section id="homePage">
+<div style="padding:16px;display:flex;align-items:center;gap:12px;font-size:19px;font-weight:700">
+<span id="appLogo" onclick="openPage('profilePage')"></span>
+<span id="gregDate"></span><button class="btn" style="margin-left:auto" onclick="openPage('profilePage')">Log in</button></div>
+<div class="card"><div style="float:right;text-align:right">Pasay City<div class="muted" id="hijriShort"></div></div>
+<span style="background:#ffffff22;padding:4px 10px;border-radius:8px">● Next</span> <b id="nowName" style="font-size:19px"></b>
+<h1 id="nowTime" style="font-size:46px;margin:12px 0 6px"></h1><div class="muted" id="toNext"></div></div>
+<div id="prayerList"></div><div class="sec">Features</div>
+<div class="grid" id="featureGrid">
+<div onclick="openHisn()"><span></span>Hisn al-Muslim</div>
+<div onclick="openPage('salahPage')"><span></span>Salah</div>
+<div onclick="openQuran()"><span></span>Qur'an</div>
+<div onclick="openRabbana()"><span></span>40 Rabbana</div>
+<div onclick="openNawawi()"><span></span>Forty Hadith</div>
+<div onclick="openPage('calendarPage');renderCal()"><span></span>Calendar</div>
+<div onclick="openNames()"><span></span>Allah Names</div>
+<div onclick="alert('Shahada next')"><span></span>Shahada</div>
+<div onclick="openTracker()"><span></span>Tracker</div>
+<div onclick="openQibla()"><span></span>Qibla</div></div>
+<div class="sec">For You</div>
+<div class="card" onclick="openTracker()"><b>TRACKER</b><div class="muted">Salah Tracker · Fasting Tracker · Streak</div></div>
+<div class="card" onclick="openQibla()"><b>QIBLA</b><div class="muted">Compass · Google Maps · Kaaba direction</div></div>
+<div class="card" onclick="openRabbana()"><b>40 RABBANA</b><div class="muted">40 Duas from the Qur'an · Play All</div></div>
+<div class="card" onclick="openQuran()"><b>QUR'AN - Madinah Mushaf</b><div class="muted">604 pages · Translation · Reciters</div></div>
+<div class="card" onclick="openPage('salahPage')"><b>SALAH</b><div class="muted">How to Perform Salah</div></div>
+<div class="card" onclick="openHisn()"><b>حصن المسلم Fortress of the Muslim</b><div class="muted">132 chapters</div></div>
+<div class="card" onclick="openNawawi()"><b>Forty Hadith of an-Nawawi</b><div class="muted">42 Hadith · Arabic · English</div></div>
+<div class="card" onclick="openNames()"><b>99 Names of Allah</b></div>
+</section>
+
+<section id="trackerPage" style="display:none">
+<div class="head"><button onclick="openPage('homePage')">‹</button> ✅ Tracker</div>
+<div style="text-align:center;padding:22px 16px 8px"><div style="font-size:52px">✅</div><h1 style="margin:6px 0">TRACKER</h1>
+<div class="muted">Salah Tracker · Fasting Tracker</div>
+<div style="display:flex;gap:8px;margin-top:18px">
+<button id="tabSalah" class="btn" style="flex:1" onclick="trackerTab='salah';renderTracker()">🕌 Salah</button>
+<button id="tabFasting" class="btn2" style="flex:1" onclick="trackerTab='fasting';renderTracker()">🌙 Fasting</button>
+</div></div><div id="trackerBody"></div><div style="height:16px"></div></section>
+
+<section id="qiblaPage" style="display:none">
+<div class="head"><button onclick="openPage('homePage')">‹</button> 🧭 Qibla</div>
+<div style="text-align:center;padding:20px 16px 4px">
+<div class="ar" style="text-align:center;font-size:38px;color:#e8c766">القبلة</div>
+<h1 style="margin:6px 0">QIBLA</h1><div class="muted" id="qiblaInfo">Finding Kaaba direction...</div>
+<div id="compass" onclick="tapCalibrate()"><div id="dial"></div><div id="kaabaIcon">🕋</div><div id="needle"></div><div id="centerDot"></div></div>
+<h2 id="qiblaDeg" style="margin:4px 0">--°</h2>
+<div class="muted" id="headingInfo" aria-live="off">Tap Start Compass, then rotate phone</div>
+<div id="compassMsg" role="status"></div>
+<div style="margin-top:16px"><button class="btn" id="startCompassBtn" onclick="startCompass()">🧭 Start Compass</button>
+<button class="btn2" onclick="recalibrate()">↻ Recalibrate</button></div></div>
+<div class="card" style="cursor:default"><b>🗺️ Google Maps</b>
+<div class="muted" style="margin:6px 0 12px">Your location to Kaaba, Makkah</div>
+<div style="border-radius:16px;overflow:hidden"><iframe id="qiblaMap" src="https://www.google.com/maps?q=Kaaba,+Makkah&output=embed" style="width:100%;height:280px;border:0"></iframe></div>
+<button class="btn" style="margin-top:12px" onclick="openGoogleMaps()">Open Google Maps</button></div>
+<div class="card" style="cursor:default"><b>🔧 Fix Qibla Problem</b>
+<div class="muted" style="margin-top:6px;line-height:1.6">Rotate the Qibla for calibration. Move phone in figure 8, away from metal and magnets, then recalibrate.</div>
+<p><b>Taps to calibrate: <span id="tapCount">0</span></b></p>
+<div class="muted">Tap the compass 8 times to calibrate</div>
+<button class="btn2" style="margin-top:12px" onclick="recalibrate()">↻ Recalibrate</button></div>
+<div class="card" style="cursor:default"><b>⚙️ Select Calibration Type</b>
+<select id="calType" class="sel" onchange="setCalType(this.value)">
+<option value="normal">Normal Algorithm</option><option value="gyro">Gyroscope Algorithm</option><option value="magnetic">Magnetic Algorithm</option></select>
+<div class="muted" style="margin-top:8px" id="calTypeInfo">Normal: balanced compass</div></div>
+<div class="card" style="cursor:default"><b>🎨 Themes</b>
+<select id="qiblaTheme" class="sel" onchange="setQiblaTheme(this.value)">
+<option value="green">Green Gold</option><option value="purple">Purple Night</option><option value="blue">Blue Ocean</option>
+<option value="black">Black Gold</option><option value="white">White</option></select></div>
+<div class="card" onclick="customerService()">💬 <b>Customer Service</b>
+<div class="muted" style="margin-top:6px">Tap for customer service if you still have questions</div></div>
+</section>
+
+<section id="salahPage" style="display:none"></section>
+<section id="rabbanaPage" style="display:none"><div class="head"><button onclick="openPage('homePage')">‹</button> 🤲 40 Rabbana</div>
+<div style="text-align:center;padding:22px"><div class="ar" style="text-align:center;font-size:42px;color:#e8c766">رَبَّنَا</div><h1>40 RABBANA</h1>
+<button class="btn" onclick="playAllRabbana()">▶ Play All 40</button> <button class="btn2" onclick="stopAudio()">■ Stop</button></div>
+<div style="padding:0 16px" id="rabbanaBody"></div></section>
+
+<section id="quranPage" style="display:none"><div class="head"><button onclick="openPage('homePage')">‹</button> 📖 Qur'an</div>
+<div style="text-align:center;padding:22px"><div class="ar" style="text-align:center;font-size:32px;color:#e8c766">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+<h1>القرآن الكريم</h1><div class="muted">604 pages · 114 Surah</div></div>
+<div style="padding:0 16px">
+<label class="muted">🌐 Translation Language</label><select id="qTrans" class="sel" onchange="reloadQuran()"><option value="en.sahih">English</option></select>
+<label class="muted">🎙️ Reciter</label><select id="qReciter" class="sel" onchange="reloadQuran()">
+<option value="ar.alafasy">Mishary Rashid Alafasy</option><option value="ar.abdurrahmaansudais">Abdurrahman As-Sudais</option>
+<option value="ar.mahermuaiqly">Maher Al Muaiqly</option><option value="ar.husary">Mahmoud Khalil Al-Husary</option>
+<option value="ar.minshawi">Mohamed Siddiq El-Minshawi</option><option value="ar.shaatree">Abu Bakr Ash-Shaatree</option></select>
+<div style="display:flex;gap:8px;margin:14px 0">
+<button id="qTabSurah" class="btn" style="flex:1" onclick="qMode='surah';tabs();loadSurahList()">Surah</button>
+<button id="qTabPage" class="btn2" style="flex:1" onclick="qMode='page';tabs();loadQuranPage(qPage)">Mushaf Page</button></div>
+<div id="quranBody"></div></div></section>
+
+<section id="hisnPage" style="display:none"><div class="head"><button onclick="openPage('homePage')">‹</button> حصن المسلم Hisn al-Muslim</div>
+<input class="search" placeholder="Search chapter" oninput="showHisn(this.value)"><div id="hisnList"></div></section>
+
+<section id="calendarPage" style="display:none"><div class="head"><button onclick="openPage('homePage')">‹</button> 📅 Calendar</div>
+<div class="card" style="text-align:center"><h2 id="calTitle"></h2><p class="muted" id="calSub"></p>
+<button class="btn2" onclick="moveMonth(-1)">‹ Prev</button> <button class="btn2" onclick="goToday()">Today</button> <button class="btn2" onclick="moveMonth(1)">Next ›</button>
+<div class="cal muted" style="margin-top:14px"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+<div class="cal" id="calDays"></div></div><div id="prayerBox"></div></section>
+
+<section id="nawawiPage" style="display:none"><div class="head"><button onclick="openPage('homePage')">‹</button> 📚 Forty Hadith</div>
+<div style="text-align:center;padding:22px"><div class="ar" style="text-align:center;font-size:38px;color:#e8c766">الأربعون النووية</div>
+<h1>Forty Hadith of an-Nawawi</h1><div class="muted">42 Hadith · Arabic · English</div></div>
+<input class="search" placeholder="Search hadith" oninput="showNawawi(this.value)"><div style="padding:0 16px" id="nawawiBody"></div></section>
+
+<section id="namesPage" style="display:none"><div class="head"><button onclick="openPage('homePage')">‹</button> ✨ 99 Names of Allah</div>
+<input class="search" placeholder="Search name" oninput="showNames(this.value)"><div id="nameList"></div></section>
+
+<section id="profilePage" style="display:none"><div class="head"><button onclick="openPage('homePage')">‹</button> 👤 Profile</div>
+<div style="text-align:center;padding:26px"><div style="font-size:70px">👤</div><h2 id="profileName">Welcome</h2><p class="muted">Pasay City, Philippines</p></div>
+<div class="card" onclick="openTracker()"><b>TRACKER</b></div>
+<div class="card" onclick="openQibla()"><b>QIBLA</b></div>
+<div class="card" onclick="openRabbana()"><b>40 RABBANA</b></div>
+<div class="card" onclick="openQuran()"><b>QUR'AN</b></div>
+<div class="card" onclick="openPage('salahPage')"><b>SALAH</b></div>
+<div class="card" onclick="openHisn()"><b>Hisn al-Muslim</b></div>
+<div class="card" onclick="openNawawi()"><b>Forty Hadith</b></div>
+<div class="card" onclick="openNames()"><b>99 Names of Allah</b></div>
+<div class="card" onclick="signupLogin()"><b>Sign Up / Login</b></div></section>
+
+<section id="settingsPage" style="display:none"></section>
+<section id="langPage" style="display:none"><div class="head"><button onclick="openPage('settingsPage')">‹</button> 🌐 Language</div><div id="langList"></div></section>
+
+<nav id="bottomNav">
+<div class="on" onclick="openPage('homePage')"><span></span>Home</div>
+<div onclick="openPage('salahPage')"><span></span>Salah</div>
+<div onclick="openQuran()"><span></span>Qur'an</div>
+<div onclick="openPage('settingsPage')"><span></span>Settings</div></nav>
+<audio id="adhan" src="https://www.islamcan.com/audio/adhan/azan1.mp3"></audio>
+
+<script>
+function el(i){return document.getElementById(i)}
+function esc(t){return String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function openPage(id){document.querySelectorAll('section').forEach(function(s){s.style.display=s.id==id?'block':'none'});scrollTo(0,0)}
+setTimeout(function(){el('splash').style.opacity=0;setTimeout(function(){el('splash').style.display='none'},400)},900);
+el('splash').onclick=function(){this.style.display='none'};
+
+// ICONS MUSLIM PRO STYLE
+function mpIcon(type,size){
+ var paths={
+ app:'<path d="M38 5a10 10 0 1 0 8 14A12 12 0 0 1 38 5z"/><path d="M14 34a18 14 0 0 1 36 0z"/><path d="M10 38h44v6h-4v15H38v-9a6 6 0 0 0-12 0v9H14V44h-4z"/>',
+ mosque:'<path d="M18 56V36c8-2 10-8 14-14 4 6 6 12 14 14v20z"/><path d="M10 56V24M54 56V24M6 56h52M28 56V44a4 4 0 0 1 8 0v12"/>',
+ book:'<path d="M32 16c-6-5-14-6-20-4v38c6-2 14-1 20 4 6-5 14-6 20-4V12c-6-2-14-1-20 4z"/><path d="M32 16v36"/>',
+ dua:'<path d="M20 52c-6-12-4-24 4-34 4 8 6 14 6 22M44 52c6-12 4-24-4-34-4 8-6 14-6 22"/><path d="M14 54c8 6 28 6 36 0"/>',
+ books:'<path d="M16 14h24v38H16zM40 18l14-4 8 36-14 4z"/><path d="M16 24h24M16 42h24"/>',
+ calendar:'<rect x="10" y="14" width="44" height="40" rx="6"/><path d="M10 26h44M22 8v12M42 8v12M20 36h4M30 36h4M40 36h4M20 46h4M30 46h4"/>',
+ sparkles:'<path d="M28 8l4 16 16 4-16 4-4 16-4-16-16-4 16-4z"/><path d="M48 38l2 8 8 2-8 2-2 8-2-8-8-2 8-2z"/>',
+ crescent:'<path d="M42 10a24 24 0 1 0 14 34A28 28 0 0 1 42 10z" fill="#fff" stroke="none"/><path d="M48 20l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#fff" stroke="none"/>',
+ check:'<rect x="10" y="10" wid th="44" height="44" rx="10"/><path d="M20 33l9 9 16-20"/>',
+ compass:'<circle cx="32" cy="32" r="24"/><path d="M42 22l-6 14-14 6 6-14z"/><circle cx="32" cy="32" r="3" fill="#fff"/>',
+ home:'<path d="M12 30L32 12l20 18"/><path d="M18 28v26h28V28M27 54V40h10v14"/>',
+ gear:'<circle cx="32" cy="32" r="9"/><path d="M32 8v10M32 46v10M8 32h10M46 32h10M15 15l7 7M42 42l7 7M49 15l-7 7M22 42l-7 7"/>',
+ profile:'<circle cx="32" cy="22" r="11"/><path d="M12 56c4-12 36-12 40 0"/>',
+ fasting:'<path d="M42 10a24 24 0 1 0 14 34A28 28 0 0 1 42 10z" fill="#fff" stroke="none"/>'
+ };
+ var colors={
+ app:'linear-gradient(145deg,#00c853,#007a5e)',shield:'linear-gradient(145deg,#26a69a,#00695c)',
+ mosque:'linear-gradient(145deg,#ffb300,#ef6c00)',book:'linear-gradient(145deg,#26a69a,#00695c)',
+ dua:'linear-gradient(145deg,#ab47bc,#6a1b9a)',books:'linear-gradient(145deg,#ef5350,#b71c1c)',
+ calendar:'linear-gradient(145deg,#42a5f5,#1565c0)',sparkles:'linear-gradient(145deg,#ffee58,#f9a825)',
+ crescent:'linear-gradient(145deg,#ab47bc,#6a1b9a)',check:'linear-gradient(145deg,#66bb6a,#2e7d32)',
+ compass:'linear-gradient(145deg,#ffb300,#ef6c00)',home:'linear-gradient(145deg,#ab47bc,#6a1b9a)',
+ gear:'linear-gradient(145deg,#78909c,#37474f)',profile:'linear-gradient(145deg,#42a5f5,#1565c0)',
+ fasting:'linear-gradient(145deg,#5e35b1,#311b92)'
+ };
+ return '<span class="mpIcon '+(size||'')+'" style="background:'+(colors[type]||colors.app)+'">'
+ +'<svg viewBox="0 0 64 64">'+(paths[type]||paths.app)+'</svg></span>';
+}
+function iconForText(t){
+ t=(t||'').toLowerCase();
+ if(t.indexOf('hisn')>-1||t.indexOf('fortress')>-1)return 'shield';
+ if(t.indexOf('rabbana')>-1)return 'dua';
+ if(t.indexOf('hadith')>-1)return 'books';
+ if(t.indexOf('calendar')>-1)return 'calendar';
+ if(t.indexOf('names')>-1)return 'sparkles';
+ if(t.indexOf('shahada')>-1)return 'crescent';
+ if(t.indexOf('tracker')>-1)return 'check';
+ if(t.indexOf('qibla')>-1)return 'compass';
+ if(t.indexOf('quran')>-1||t.indexOf("qur'an")>-1)return 'book';
+ if(t.indexOf('salah')>-1)return 'mosque';
+ if(t.indexOf('settings')>-1)return 'gear';
+ if(t.indexOf('home')>-1)return 'home';
+ if(t.indexOf('profile')>-1||t.indexOf('login')>-1||t.indexOf('sign up')>-1)return 'profile';
+ return 'app';
+}
+el('splashLogo').innerHTML=mpIcon('app','big');
+el('appLogo').innerHTML=mpIcon('app','small');
+document.querySelectorAll('#featureGrid > div').forEach(function(d){
+ d.querySelector('span').innerHTML=mpIcon(iconForText(d.textContent));
+});
+document.querySelectorAll('#bottomNav > div').forEach(function(d){
+ var sp=d.querySelector('span');
+ sp.innerHTML=mpIcon(iconForText(d.textContent));
+ sp.style.margin='0 auto 3px';
+});
+document.querySelectorAll('#homePage .card,#profilePage .card').forEach(function(c){
+ if(c.querySelector('.mpIcon'))return;
+ var holder=document.createElement('span');
+ holder.innerHTML=mpIcon(iconForText(c.textContent));
+ c.insertBefore(holder,c.firstChild);
+});
+
+var lat=14.5378,lon=120.994,timings=null,lastAdhan='',lastReminder='';
+var order=['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'];
+var icons={Fajr:'crescent',Sunrise:'sparkles',Dhuhr:'sparkles',Asr:'mosque',Maghrib:'fasting',Isha:'crescent'};
+el('gregDate').innerText=new Date().toLocaleDateString('en',{day:'numeric',month:'long'});
+function to12(t){var p=t.split(':'),h=+p[0];return(h%12||12)+':'+p[1]+' '+(h>=12?'pm':'am')}
+var currentAudio=null;
+function stopAudio(){if(currentAudio)currentAudio.pause();currentAudio=null;try{speechSynthesis.cancel()}catch(e){}}
+function speakText(t){stopAudio();var u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.8;speechSynthesis.speak(u)}
+
+// SETTINGS
+var S={method:3,adjust:0,dst:0,notifBar:true,reminder:10,duringCall:false,sound:'athan',bg:'green',autoPos:true,dateCorr:0,premium:false,name:'',email:'',calType:'normal',qiblaTheme:'green'};
+try{Object.assign(S,JSON.parse(localStorage.getItem('mppSettings')||'{}'))}catch(e){}
+function saveS(){localStorage.setItem('mppSettings',JSON.stringify(S));applyS()}
+function setV(k,v){S[k]=v;saveS();renderSettings()}
+function setN(k,v){S[k]=parseInt(v)||0;saveS();renderSettings();loadPrayer()}
+function tog(k){S[k]=!S[k];saveS();renderSettings();
+ if(k=='autoPos'&&S.autoPos)navigator.geolocation.getCurrentPosition(function(p){lat=p.coords.latitude;lon=p.coords.longitude;loadPrayer();alert('Location updated')});}
+function applyS(){el('bar').style.display=S.notifBar?'block':'none';document.body.style.paddingTop=S.notifBar?'38px':'0';
+ el('settingsPage').style.background={green:'#01332f',purple:'#2b1055',blue:'#0b3b5e',black:'#111'}[S.bg];
+ if(S.name)el('profileName').innerText=S.name;}
+function shift(t,m){var p=t.slice(0,5).split(':'),d=new Date();d.setHours(+p[0],+p[1]+m,0,0);
+ return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+var hijriMonths=['Muharram','Safar','Rabi al-Awwal','Rabi al-Thani','Jumada al-Awwal','Jumada al-Thani','Rajab','Shaban','Ramadan','Shawwal','Dhul Qadah','Dhul Hijjah'];
+function hNum(d,o){try{return parseInt(new Intl.DateTimeFormat('en-u-ca-islamic',o).format(d))}catch(e){return 0}}
+function hDay(d){return hNum(d,{day:'numeric'})}
+function loadPrayer(){
+ fetch('https://api.aladhan.com/v1/timings?latitude='+lat+'&longitude='+lon+'&method='+S.method)
+ .then(function(r){return r.json()}).then(function(d){timings=d.data.timings;
+  order.forEach(function(n){timings[n]=shift(timings[n],S.adjust+S.dst*60)});
+  var hd=new Date();hd.setDate(hd.getDate()+S.dateCorr);
+  el('hijriShort').innerText=hDay(hd)+' '+hijriMonths[hNum(hd,{month:'numeric'})-1];tick();updateQibla();
+  if(el('trackerPage').style.display!='none')renderTracker();});}
+function dateKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function getJSON(k,f){try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(f))}catch(e){return f}}
+function saveCheck(n,c){
+ var today=new Date(),k='check_'+today.toDateString(),o=getJSON(k,{});
+ o[n]=c;localStorage.setItem(k,JSON.stringify(o));
+ var all=getJSON('salahTracker',{});
+ if(!all[dateKey(today)])all[dateKey(today)]={};
+ all[dateKey(today)][n]=c?'ontime':'';
+ localStorage.setItem('salahTracker',JSON.stringify(all));
+}
+function tick(){
+ if(!timings)return;var now=new Date(),html='',next=null,nn='',nt='',saved={};
+ try{saved=JSON.parse(localStorage.getItem('check_'+now.toDateString())||'{}')}catch(e){}
+ order.forEach(function(n){var t=timings[n].slice(0,5),p=t.split(':'),pd=new Date();pd.setHours(+p[0],+p[1],0,0);
+  if(n!='Sunrise'&&pd>now&&!next){next=pd;nn=n;nt=t}
+  html+='<div class="row" id="row_'+n+'"><span>'+mpIcon(icons[n])+'</span><span>'+n+'</span><span class="t">'+to12(t)+'</span><input type="checkbox" '+(saved[n]?'checked':'')+' onchange="saveCheck(\''+n+'\',this.checked)"></div>';
+  if(n!='Sunrise'&&now.getHours()==+p[0]&&now.getMinutes()==+p[1]&&now.getSeconds()<2&&lastAdhan!=n+now.getDate()){
+   lastAdhan=n+now.getDate();if(S.sound=='athan')el('adhan').play();
+   if(S.sound=='system'&&window.Notification&&Notification.permission=='granted')new Notification('Time for '+n);
+   if(S.sound!='silent')alert('Time for '+n);}});
+ if(!next){nn='Fajr';nt=timings.Fajr.slice(0,5);var p=nt.split(':');next=new Date();next.setDate(next.getDate()+1);next.setHours(+p[0],+p[1],0,0)}
+ el('prayerList').innerHTML=html;if(el('row_'+nn))el('row_'+nn).className='row active';
+ el('nowName').innerText=nn;var a=to12(nt).split(' ');
+ el('nowTime').innerHTML=a[0]+' <small style="font-size:24px">'+a[1]+'</small>';
+ var diff=next-now,h=Math.floor(diff/36e5),m=Math.floor(diff%36e5/6e4),s=Math.floor(diff%6e4/1e3);
+ el('toNext').innerText=h+'h '+m+'m '+s+'s to '+nn;
+ el('bar').innerText='Next '+nn+' · '+el('toNext').innerText;
+ if(S.reminder&&Math.ceil(diff/6e4)==S.reminder&&lastReminder!=nn+now.toDateString()){
+  lastReminder=nn+now.toDateString();if(S.sound!='silent')alert(nn+' in '+S.reminder+' minutes');}}
+setInterval(tick,1000);
+if(navigator.geolocation)navigator.geolocation.getCurrentPosition(function(p){lat=p.coords.latitude;lon=p.coords.longitude;loadPrayer()},loadPrayer);else loadPrayer();
+
+function signupLogin(){var n=prompt('Name',S.name);if(n===null)return;var e=prompt('Email',S.email);if(e===null)return;
+ S.name=n;S.email=e;saveS();renderSettings();alert('Welcome '+n)}
+function premium(){S.premium=!S.premium;saveS();renderSettings();alert(S.premium?'Premium ON ⭐':'Premium OFF')}
+function testNotif(){if(S.sound=='silent')return alert('Silent mode');
+ if(S.sound=='system'){Notification.requestPermission().then(function(p){if(p=='granted')new Notification('MUSLIM PRAYER PRO',{body:'Prayer test'});else alert('Not allowed')});return}
+ el('adhan').play();alert('Playing Athan')}
+function rowS(icon,title,desc,ctrl){return '<div class="card" style="cursor:default"><b>'+icon+' '+title+'</b><div class="muted" style="margin-top:6px;line-height:1.5">'+desc+'</div><div style="margin-top:12px">'+ctrl+'</div></div>'}
+function sw(k){return '<button class="'+(S[k]?'btn':'btn2')+'" onclick="tog(\''+k+'\')">'+(S[k]?'ON':'OFF')+'</button>'}
+function sel(k,opts,num){return '<select class="sel" onchange="'+(num?'setN':'setV')+'(\''+k+'\',this.value)">'+opts.map(function(o){return '<option value="'+o[0]+'" '+(String(S[k])==String(o[0])?'selected':'')+'>'+o[1]+'</option>'}).join('')+'</select>'}
+function renderSettings(){
+ el('settingsPage').innerHTML='<div class="head"><button onclick="openPage(\'homePage\')">‹</button> ⚙️ Settings</div>'
+ +'<div class="sec">Profile</div>'
+ +rowS('👤',S.name?esc(S.name):'Sign Up or Login',S.email?esc(S.email):'Save name and email','<button class="btn" onclick="signupLogin()">Sign Up / Login</button>')
+ +rowS('⭐','My Premium',S.premium?'Premium ON':'Unlock premium','<button class="btn" style="background:#e8c766;color:#111" onclick="premium()">'+(S.premium?'Premium ON ⭐':'Get Premium')+'</button>')
+ +'<div class="card" onclick="openPage(\'langPage\')">🌐 <b>Language</b><div class="muted" id="curLang">English</div></div>'
+ +'<div class="sec">Athan Setting</div>'
+ +rowS('🕌','Recommended Setting','Calculation method',sel('method',[[3,'Muslim World League (Recommended)'],[2,'ISNA'],[5,'Egyptian'],[4,'Umm Al-Qura Makkah'],[1,'Karachi'],[8,'Gulf'],[11,'Singapore'],[13,'Turkey Diyanet']],1))
+ +rowS('⏰','Prayer Time Adjustment','Minutes',sel('adjust',[[-10,'-10'],[-5,'-5'],[-2,'-2'],[-1,'-1'],[0,'0'],[1,'+1'],[2,'+2'],[5,'+5'],[10,'+10']],1))
+ +rowS('🕐','Daylight Saving Time','0 / + / - hours',sel('dst',[[-1,'-1 hour'],[0,'0 hour'],[1,'+1 hour']],1))
+ +rowS('🔔','Notification Bar','Fixed countdown in notification bar',sw('notifBar'))
+ +rowS('⏳','Prayer Reminder','Before prayer',sel('reminder',[[0,'Off'],[5,'5 minutes'],[10,'10 minutes'],[15,'15 minutes'],[30,'30 minutes']],1))
+ +rowS('📞','Allow During Calls','Allow reminders during calls',sw('duringCall'))
+ +'<div class="sec">Prayer Notification</div>'
+ +rowS('🔔','Notification','For all prayers',sel('sound',[['silent','Silent'],['system','System Default'],['athan','Athan (default audio)']])+'<button class="btn" style="margin-top:10px" onclick="testNotif()">▶ Test</button>')
+ +rowS('🎨','Athan Page Background','Color',sel('bg',[['green','Green'],['purple','Purple'],['blue','Blue'],['black','Black']]))
+ +'<div class="sec">Other Settings</div>'
+ +rowS('📍','Automatic Positioning','Automatically update location and prayer time',sw('autoPos'))
+ +rowS('📅','Date Corrections','Islamic Calendar adjustment',sel('dateCorr',[[-2,'-2 days'],[-1,'-1 day'],[0,'0 day'],[1,'+1 day'],[2,'+2 days']],1));
+ applyS();}
+renderSettings();
+
+// TRACKER
+var trackerTab='salah',trackerDate=new Date(),fastMonth=new Date();
+var five=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
+var statusList=[['','Not yet','⬜'],['ontime','On time','✅'],['late','Late','🕐'],['qada','Qada','↩️'],['missed','Missed','❌']];
+function openTracker(){openPage('trackerPage');renderTracker()}
+function moveTrackerDay(d){trackerDate.setDate(trackerDate.getDate()+d);renderTracker()}
+function setSalah(name,status){
+ var all=getJSON('salahTracker',{}),k=dateKey(trackerDate);
+ if(!all[k])all[k]={};all[k][name]=status;
+ localStorage.setItem('salahTracker',JSON.stringify(all));
+ if(k==dateKey(new Date())){
+  var ck='check_'+new Date().toDateString(),o=getJSON(ck,{});
+  o[name]=!!status&&status!='missed';
+  localStorage.setItem(ck,JSON.stringify(o));tick();
+ }
+ renderTracker();
+}
+function salahCount(all,d){var day=all[dateKey(d)]||{};
+ return five.filter(function(n){return day[n]&&day[n]!='missed'}).length;}
+function salahStreak(all){var streak=0,d=new Date();
+ if(salahCount(all,d)<5)d.setDate(d.getDate()-1);
+ while(salahCount(all,d)==5){streak++;d.setDate(d.getDate()-1)}return streak;}
+function renderSalahTracker(){
+ var all=getJSON('salahTracker',{}),k=dateKey(trackerDate),day=all[k]||{};
+ var done=salahCount(all,trackerDate),pct=Math.round(done/5*100),week=0,month=0;
+ for(var i=0;i<7;i++){var d=new Date();d.setDate(d.getDate()-i);week+=salahCount(all,d)}
+ var now=new Date();
+ for(var d2=1;d2<=now.getDate();d2++)month+=salahCount(all,new Date(now.getFullYear(),now.getMonth(),d2));
+ var html='<div class="statGrid">'
+ +'<div class="stat"><b>'+done+'/5</b><span class="muted">Today</span></div>'
+ +'<div class="stat"><b>🔥 '+salahStreak(all)+'</b><span class="muted">Day streak</span></div>'
+ +'<div class="stat"><b>'+week+'/35</b><span class="muted">This week</span></div></div>'
+ +'<div class="card" style="cursor:default"><div style="display:flex;align-items:center;gap:10px">'
+ +'<button class="btn2" onclick="moveTrackerDay(-1)">‹</button>'
+ +'<div style="flex:1;text-align:center"><b>'+trackerDate.toLocaleDateString('en',{weekday:'long',month:'long',day:'numeric'})+'</b>'
+ +'<div class="muted">'+pct+'% complete · Month '+month+' prayers</div></div>'
+ +'<button class="btn2" onclick="moveTrackerDay(1)">›</button></div>'
+ +'<div class="progress"><div style="width:'+pct+'%"></div></div></div>';
+ html+=five.map(function(n){
+  var cur=day[n]||'';
+  return '<div class="card" style="cursor:default"><div style="display:flex;align-items:center;gap:12px">'
+  +mpIcon(icons[n])
+  +'<div style="flex:1"><b style="font-size:18px">'+n+'</b>'
+  +'<div class="muted">'+(timings?to12(timings[n].slice(0,5)):'')+'</div></div>'
+  +'<b>'+(statusList.find(function(s){return s[0]==cur})||statusList[0])[2]+'</b></div>'
+  +'<div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:14px">'
+  +statusList.map(function(s){
+    return '<button class="chip '+(cur==s[0]?'on':'')+'" onclick="setSalah(\''+n+'\',\''+s[0]+'\')">'+s[2]+' '+s[1]+'</button>';
+   }).join('')+'</div></div>';
+ }).join('');
+ html+='<div class="card" style="cursor:default"><b>📊 Last 7 Days</b><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:14px;text-align:center">';
+ for(var i2=6;i2>=0;i2--){
+  var dd=new Date();dd.setDate(dd.getDate()-i2);var c=salahCount(all,dd);
+  html+='<div><div style="height:74px;background:#01332f;border-radius:12px;display:flex;align-items:flex-end;overflow:hidden">'
+  +'<div style="width:100%;height:'+(c/5*100)+'%;background:#00e676"></div></div>'
+  +'<small class="muted">'+dd.toLocaleDateString('en',{weekday:'narrow'})+'<br>'+c+'/5</small></div>';
+ }
+ html+='</div></div>';
+ if(done==5)html+='<div class="card" style="text-align:center;border-color:#e8c766">🎉 <b>Alhamdulillah! 5/5 Salah complete</b></div>';
+ return html;
+}
+function setFast(dateStr,field,value){
+ var all=getJSON('fastingTracker',{});
+ if(!all[dateStr])all[dateStr]={};
+ all[dateStr][field]=value;
+ localStorage.setItem('fastingTracker',JSON.stringify(all));renderTracker();
+}
+function toggleFastDay(dateStr){
+ var all=getJSON('fastingTracker',{});
+ if(!all[dateStr])all[dateStr]={};
+ all[dateStr].done=!all[dateStr].done;
+ if(all[dateStr].done&&!all[dateStr].type)all[dateStr].type='Sunnah';
+ localStorage.setItem('fastingTracker',JSON.stringify(all));renderTracker();
+}
+function moveFastMonth(d){fastMonth=new Date(fastMonth.getFullYear(),fastMonth.getMonth()+d,1);renderTracker()}
+function renderFastingTracker(){
+ var all=getJSON('fastingTracker',{}),today=dateKey(new Date()),t=all[today]||{};
+ var total=Object.values(all).filter(function(x){return x.done}).length;
+ var ramadan=Object.values(all).filter(function(x){return x.done&&x.type=='Ramadan'}).length;
+ var streak=0,d=new Date();
+ if(!(all[dateKey(d)]&&all[dateKey(d)].done))d.setDate(d.getDate()-1);
+ while(all[dateKey(d)]&&all[dateKey(d)].done){streak++;d.setDate(d.getDate()-1)}
+ var suhoor=timings?to12(timings.Fajr.slice(0,5)):'--';
+ var iftar=timings?to12(timings.Maghrib.slice(0,5)):'--';
+ var html='<div class="statGrid">'
+ +'<div class="stat"><b>'+total+'</b><span class="muted">Total fasts</span></div>'
+ +'<div class="stat"><b>🔥 '+streak+'</b><span class="muted">Day streak</span></div>'
+ +'<div class="stat"><b>'+ramadan+'/30</b><span class="muted">Ramadan</span></div></div>'
+ +'<div class="card" style="cursor:default;text-align:center">'
+ +'<div style="font-size:46px">🌙</div><h2 style="margin:6px 0">'+(t.done?'Fasting Today ✅':'Not Fasting Today')+'</h2>'
+ +'<div class="muted">Suhoor ends Fajr <b style="color:#fff">'+suhoor+'</b> · Iftar Maghrib <b style="color:#fff">'+iftar+'</b></div>'
+ +'<button class="'+(t.done?'btn2':'btn')+'" style="margin-top:16px;width:100%" onclick="toggleFastDay(\''+today+'\')">'
+ +(t.done?'Undo Fast':'✅ I Am Fasting Today')+'</button>'
+ +'<div class="progress"><div style="width:'+Math.min(100,ramadan/30*100)+'%"></div></div>'
+ +'<div class="muted" style="margin-top:8px">Ramadan goal '+ramadan+'/30</div></div>'
+ +'<div class="card" style="cursor:default"><b>🌙 Fast Type</b>'
+ +'<select class="sel" onchange="setFast(\''+today+'\',\'type\',this.value)">'
+ +['Ramadan','Sunnah','Monday Thursday','White Days','Qada','Voluntary'].map(function(x){
+   return '<option '+(t.type==x?'selected':'')+'>'+x+'</option>'}).join('')+'</select>'
+ +'<b style="display:block;margin-top:16px">Status</b>'
+ +'<select class="sel" onchange="setFast(\''+today+'\',\'status\',this.value)">'
+ +['Fasting','Completed','Broken','Excused'].map(function(x){
+   return '<option '+(t.status==x?'selected':'')+'>'+x+'</option>'}).join('')+'</select>'
+ +'<b style="display:block;margin-top:16px">Note</b>'
+ +'<input class="sel" placeholder="Write note" value="'+esc(t.note||'')+'" onchange="setFast(\''+today+'\',\'note\',this.value)">'
+ +'</div>';
+ var y=fastMonth.getFullYear(),m=fastMonth.getMonth(),first=new Date(y,m,1),last=new Date(y,m+1,0).getDate();
+ html+='<div class="card" style="cursor:default"><div style="display:flex;align-items:center;gap:10px">'
+ +'<button class="btn2" onclick="moveFastMonth(-1)">‹</button>'
+ +'<b style="flex:1;text-align:center">'+first.toLocaleDateString('en',{month:'long',year:'numeric'})+'</b>'
+ +'<button class="btn2" onclick="moveFastMonth(1)">›</button></div>'
+ +'<div class="muted" style="margin:10px 0">Tap date to mark fast</div>'
+ +'<div class="cal muted"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>'
+ +'<div class="cal" style="margin-top:7px">';
+ for(var i=0;i<first.getDay();i++)html+='<div></div>';
+ for(var day=1;day<=last;day++){
+  var dt=new Date(y,m,day),k=dateKey(dt),done=all[k]&&all[k].done;
+  html+='<div class="fastDay '+(done?'done':'')+' '+(k==today?'today':'')+'" onclick="toggleFastDay(\''+k+'\')">'+day+(done?'<small style="display:block">🌙</small>':'')+'</div>';
+ }
+ html+='</div></div>'
+ +'<div class="card" style="cursor:default"><b>⭐ Sunnah Fasting</b><div class="muted" style="line-height:1.8;margin-top:8px">'
+ +'Monday & Thursday<br>White Days: 13, 14, 15 Hijri<br>Day of Arafah<br>Day of Ashura<br>6 days of Shawwal</div></div>';
+ return html;
+}
+function renderTracker(){
+ el('tabSalah').className=trackerTab=='salah'?'btn':'btn2';
+ el('tabFasting').className=trackerTab=='fasting'?'btn':'btn2';
+ el('tabSalah').style.flex=1;el('tabFasting').style.flex=1;
+ el('trackerBody').innerHTML=trackerTab=='salah'?renderSalahTracker():renderFastingTracker();
+}
+
+// QIBLA
+var kaabaLat=21.422487,kaabaLon=39.826206,qiblaBearing=0,heading=null,taps=0,compassOn=false,smoothHeading=null;
+// compassState: idle, starting, live, nosensor, denied. locState: '', asking, ok, denied, error
+var compassState='idle',locState='',compassTimer=null,compassNote='',lowAccuracy=false,dialAngle=0,needleAngle=0;
+(function buildDial(){
+ var html='';
+ for(var i=0;i<72;i++)html+='<span class="tick" style="transform:rotate('+(i*5)+'deg)"></span>';
+ html+='<span class="dir" style="top:34px;left:50%;transform:translateX(-50%);color:#ff5252">N</span>'
+ +'<span class="dir" style="bottom:34px;left:50%;transform:translateX(-50%)">S</span>'
+ +'<span class="dir" style="right:38px;top:50%;transform:translateY(-50%)">E</span>'
+ +'<span class="dir" style="left:38px;top:50%;transform:translateY(-50%)">W</span>';
+ el('dial').innerHTML=html;
+})();
+function rad(d){return d*Math.PI/180}
+function calcQibla(){
+ var dLon=rad(kaabaLon-lon),y=Math.sin(dLon);
+ var x=Math.cos(rad(lat))*Math.tan(rad(kaabaLat))-Math.sin(rad(lat))*Math.cos(dLon);
+ qiblaBearing=(Math.atan2(y,x)*180/Math.PI+360)%360;
+ var dLat=rad(kaabaLat-lat);
+ var a=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(rad(lat))*Math.cos(rad(kaabaLat))*Math.sin(dLon/2)*Math.sin(dLon/2);
+ return Math.round(6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a)));
+}
+function setText(id,t){if(el(id).textContent!==t)el(id).textContent=t}
+function compassPoint(d){return ['North','North-Northeast','Northeast','East-Northeast','East','East-Southeast','Southeast','South-Southeast','South','South-Southwest','Southwest','West-Southwest','West','West-Northwest','Northwest','North-Northwest'][Math.round(d/22.5)%16]}
+// Shortest way round, so the arrow never spins a full circle when passing 0/360
+function turnTo(from,to){return from+(((to-from)%360+540)%360)-180}
+function updateQibla(){
+ var dist=calcQibla();
+ setText('qiblaDeg',Math.round(qiblaBearing)%360+'° from North');
+ setText('qiblaInfo','🕋 Kaaba · '+dist.toLocaleString()+' km · '+lat.toFixed(4)+', '+lon.toFixed(4));
+ var map='https://www.google.com/maps?saddr='+lat+','+lon+'&daddr='+kaabaLat+','+kaabaLon+'&output=embed';
+ if(el('qiblaMap').getAttribute('src')!==map)el('qiblaMap').src=map;
+ drawCompass();
+}
+function drawCompass(){
+ var h=heading===null?0:heading;
+ dialAngle=turnTo(dialAngle,-h);needleAngle=turnTo(needleAngle,qiblaBearing-h);
+ el('dial').style.transform='rotate('+dialAngle+'deg)';
+ el('needle').style.transform='rotate('+needleAngle+'deg)';
+ el('kaabaIcon').style.transform='translate(-50%,-50%) rotate('+needleAngle+'deg) translateY(-108px) rotate('+(-needleAngle)+'deg)';
+ if(heading===null)setText('headingInfo',compassState=='starting'?'Starting compass... hold phone flat and rotate slowly':
+  (compassState=='idle'?'Tap Start Compass, then rotate phone':'Fixed arrow · top of the dial is North'));
+ else{
+  var diff=Math.abs(((qiblaBearing-heading+540)%360)-180);
+  setText('headingInfo','Phone heading '+Math.round(heading)%360+'° · '+(diff<5?'✅ Facing Qibla':'Turn '+(((qiblaBearing-heading+360)%360)<180?'right ➡':'⬅ left')+' '+Math.round(diff)+'°'));
+  el('compass').style.borderColor=diff<5?'#00e676':'#e8c766';
+ }
+ showCompassMsg();
+}
+function showCompassMsg(){
+ var m=[],fixed=' The arrow is fixed and does not follow your phone. Find North, then face '+Math.round(qiblaBearing)%360+'° clockwise from it ('+compassPoint(qiblaBearing)+').';
+ if(compassNote)m.push(compassNote);
+ if(compassState=='nosensor')m.push('⚠️ No compass sensor found on this device.'+fixed);
+ if(compassState=='denied')m.push('⚠️ Compass permission was denied. Allow motion and orientation access in your browser settings, reload, then tap Start Compass.'+fixed);
+ if(compassState=='live'&&lowAccuracy)m.push('⚠️ Low compass accuracy. Move phone in a figure 8, away from metal and magnets.');
+ if(compassState!='idle'&&(locState=='denied'||locState=='error'))
+  m.push('📍 '+(locState=='denied'?'Location permission was denied.':'Could not get your location.')+' Qibla is calculated from '+(lat===14.5378&&lon===120.994?'Pasay City':'your last known location')+'. Turn on location for your exact Qibla.');
+ setText('compassMsg',m.join('\n\n'));
+ el('compassMsg').style.whiteSpace='pre-line';
+ el('compassMsg').style.display=m.length?'block':'none';
+ setText('startCompassBtn',compassState=='starting'?'⏳ Starting...':(compassState=='live'?'✅ Compass On':'🧭 Start Compass'));
+}
+// Updates the Qibla only. Prayer times are not reloaded from here.
+function locateQibla(){
+ updateQibla();
+ if(!navigator.geolocation){locState='error';drawCompass();return}
+ locState='asking';
+ navigator.geolocation.getCurrentPosition(function(p){lat=p.coords.latitude;lon=p.coords.longitude;locState='ok';updateQibla()},
+  function(e){locState=e&&e.code==1?'denied':'error';updateQibla()},{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
+}
+function openQibla(){
+ openPage('qiblaPage');el('calType').value=S.calType||'normal';el('qiblaTheme').value=S.qiblaTheme||'green';
+ setCalType(el('calType').value,true);setQiblaTheme(el('qiblaTheme').value,true);
+ locateQibla();
+}
+function onOrient(e){
+ if(!compassOn)return;
+ var h=null;
+ if(typeof e.webkitCompassHeading=='number'){
+  if(e.webkitCompassHeading<0)return;
+  h=e.webkitCompassHeading;lowAccuracy=typeof e.webkitCompassAccuracy=='number'&&(e.webkitCompassAccuracy<0||e.webkitCompassAccuracy>25);
+ }
+ // alpha only means "degrees from North" when the reading is absolute. A relative alpha
+ // starts from wherever the phone was pointing, which would give a wrong Qibla.
+ else if(typeof e.alpha=='number'&&(e.absolute===true||e.type=='deviceorientationabsolute'))h=360-e.alpha;
+ if(h===null||isNaN(h))return;
+ var turned=window.screen&&screen.orientation&&typeof screen.orientation.angle=='number'?screen.orientation.angle:(window.orientation||0);
+ h=(h+turned+360)%360;
+ var alpha=S.calType=='gyro'?0.08:(S.calType=='magnetic'?0.35:0.18);
+ if(smoothHeading===null)smoothHeading=h;
+ smoothHeading=(smoothHeading+(((h-smoothHeading+540)%360)-180)*alpha+360)%360;
+ heading=smoothHeading;
+ if(compassState!='live'){compassState='live';clearTimeout(compassTimer);compassTimer=setTimeout(function(){compassNote='';drawCompass()},6000)}
+ drawCompass();
+}
+function stopCompass(state){
+ clearTimeout(compassTimer);compassOn=false;heading=null;smoothHeading=null;compassState=state;
+ window.removeEventListener('deviceorientationabsolute',onOrient,true);
+ window.removeEventListener('deviceorientation',onOrient,true);
+ drawCompass();
+}
+function startCompass(note){
+ stopCompass('starting');compassNote=note||'';
+ function listen(){
+  if(compassState!='starting')return;
+  compassOn=true;
+  window.addEventListener('deviceorientationabsolute',onOrient,true);
+  window.addEventListener('deviceorientation',onOrient,true);
+  // Keep listening after this, so a slow sensor can still take over
+  clearTimeout(compassTimer);
+  compassTimer=setTimeout(function(){if(heading===null){compassState='nosensor';compassNote='';drawCompass()}},3000);
+ }
+ // iPhone only shows this prompt when it is requested directly inside the tap
+ if(!window.DeviceOrientationEvent)stopCompass('nosensor');
+ else if(typeof DeviceOrientationEvent.requestPermission=='function'){
+  try{DeviceOrientationEvent.requestPermission().then(function(p){p=='granted'?listen():stopCompass('denied')},function(){stopCompass('denied')})}
+  catch(e){stopCompass('denied')}
+ }else listen();
+ locateQibla();
+}
+function tapCalibrate(){taps++;el('tapCount').innerText=taps;
+ if(taps>=8){taps=0;el('tapCount').innerText=0;startCompass('Calibration restarted ✅ Move phone in a figure 8.')}}
+function recalibrate(){taps=0;el('tapCount').innerText=0;startCompass('Recalibrating: move phone in a figure 8, away from metal and magnets.')}
+function setCalType(v,silent){S.calType=v;saveS();smoothHeading=null;
+ el('calTypeInfo').innerText=v=='gyro'?'Gyroscope: smoother, slower':(v=='magnetic'?'Magnetic: faster, sensitive':'Normal: balanced compass');
+ if(!silent)alert('Calibration: '+v)}
+function setQiblaTheme(v,silent){S.qiblaTheme=v;saveS();
+ var themes={green:['radial-gradient(circle,#0a453f 58%,#01332f 59%)','#e8c766'],
+ purple:['radial-gradient(circle,#3b1d6e 58%,#1b1035 59%)','#c9a7ff'],
+ blue:['radial-gradient(circle,#0b4f6c 58%,#062a3a 59%)','#7dd3fc'],
+ black:['radial-gradient(circle,#222 58%,#000 59%)','#e8c766'],
+ white:['radial-gradient(circle,#ffffff 58%,#dbeafe 59%)','#00b35c']};
+ var t=themes[v]||themes.green;el('compass').style.background=t[0];el('compass').style.borderColor=t[1];
+ el('qiblaPage').style.background=v=='white'?'#eef6f3':'#01332f';
+ el('qiblaPage').style.color=v=='white'?'#01332f':'#fff';}
+function openGoogleMaps(){window.open('https://www.google.com/maps/dir/?api=1&origin='+lat+','+lon+'&destination='+kaabaLat+','+kaabaLon,'_blank')}
+function customerService(){var q=prompt('Customer Service: ano question mo sa Qibla?');
+ if(q)alert('Salamat! '+q+'\nTry figure 8 calibration, away from metal.')}
+
+// SALAH GUIDE
+var steps=[
+[1,'Takbeer','اللَّهُ أَكْبَرُ','Allahu Akbar','Allah is the Greatest','Stand facing Qibla, intention in heart, raise hands and say Allahu Akbar.'],
+[2,'Qiyam','سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَى جَدُّكَ وَلَا إِلَهَ غَيْرُكَ','Subhanakallahumma wa bihamdika','Glory and praise be to You','Right hand over left. Opening dua, Al-Fatihah, short surah.'],
+[3,'Al-Fatihah','الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ الرَّحْمَٰنِ الرَّحِيمِ مَالِكِ يَوْمِ الدِّينِ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ','Alhamdu lillahi rabbil alamin','All praise is for Allah','Recite in every rakah. Say Ameen.'],
+[4,'Ruku','سُبْحَانَ رَبِّيَ الْعَظِيمِ','Subhana rabbiyal azim','Glory be to my Lord the Magnificent','Bow, hands on knees, back level. 3 times.'],
+[5,'Itidal','سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ رَبَّنَا وَلَكَ الْحَمْدُ','Sami Allahu liman hamidah','Allah hears who praises Him','Rise upright and pause.'],
+[6,'Sujud','سُبْحَانَ رَبِّيَ الْأَعْلَى','Subhana rabbiyal ala','Glory be to my Lord the Most High','Forehead, nose, hands, knees, toes on ground. 3 times.'],
+[7,'Jalsa','رَبِّ اغْفِرْ لِي','Rabbighfir li','My Lord forgive me','Sit calmly between sujud.'],
+[8,'Sujud','سُبْحَانَ رَبِّيَ الْأَعْلَى','Subhana rabbiyal ala','Glory be to my Lord the Most High','Second prostration. Rakah complete.'],
+[9,'Tashahhud','التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ','At-tahiyyatu lillahi was-salawatu wat-tayyibat','All greetings are for Allah','Sit, point index finger, Tashahhud and Salawat.'],
+[10,'Taslim','السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ','As-salamu alaykum wa rahmatullah','Peace and mercy of Allah be upon you','Turn right, then left. Salah complete.']];
+el('salahPage').innerHTML='<div class="head"><button onclick="openPage(\'homePage\')">‹</button> 🕌 Salah</div>'
++'<div style="text-align:center;padding:24px"><div class="ar" style="text-align:center;font-size:44px;color:#e8c766">الصلاة</div><h1>SALAH</h1><div class="muted">How to Perform Salah</div>'
++'<p>Fajr 2 · Dhuhr 4 · Asr 4 · Maghrib 3 · Isha 4</p></div>'
++'<div class="card">💧 <b>Before you pray</b><div class="muted">Wudu, clean clothes and place, face Qibla.</div></div>'
++'<div class="card" style="padding:0;overflow:hidden"><div style="position:relative;padding-top:56.25%"><iframe src="https://www.youtube-nocookie.com/embed/4zr6tNgmKSI?rel=0" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen></iframe></div><div style="padding:16px"><b>▶ Watch: How to Perform Salah</b></div></div>'
++steps.map(function(s,i){return '<div class="card" style="cursor:default"><b style="color:#e8c766">STEP '+s[0]+'/10</b><h2>'+s[1]+'</h2><p class="muted">'+s[5]+'</p>'
++'<div style="background:#01332f;border-radius:16px;padding:16px"><p class="ar" style="font-size:27px">'+s[2]+'</p><p class="muted"><i>'+s[3]+'</i></p><p>'+s[4]+'</p></div>'
++'<button class="btn" style="margin-top:12px" onclick="speakText(steps['+i+'][2])">▶ Listen</button> <button class="btn2" onclick="stopAudio()">■</button></div>'}).join('')
++'<div class="card">📿 <b>Zikir After Salah</b><div class="muted" style="line-height:2">Astaghfirullah 3x<br>SubhanAllah 33x<br>Alhamdulillah 33x<br>Allahu Akbar 33x<br>Ayat al-Kursi</div></div>';
+
+// RABBANA
+var rRefs=['2:127','2:128','2:129','2:201','2:250','2:285','2:286','3:8','3:9','3:16','3:53','3:147','3:191','3:192','3:193','3:194','5:83','5:114','7:23','7:47','7:89','7:126','10:85','10:86','14:37','14:38','14:40','14:41','18:10','20:45','23:109','25:65','25:74','40:7','40:8','40:9','59:10','60:4','60:5','66:8'];
+var rAudio=[],rLoaded=false;
+function openRabbana(){openPage('rabbanaPage');if(rLoaded)return;el('rabbanaBody').innerHTML='<div class="card">Loading</div>';
+ Promise.all(rRefs.map(function(ref){return Promise.all([
+  fetch('https://api.alquran.cloud/v1/ayah/'+ref+'/quran-uthmani').then(function(r){return r.json()}),
+  fetch('https://api.alquran.cloud/v1/ayah/'+ref+'/en.sahih').then(function(r){return r.json()}),
+  fetch('https://api.alquran.cloud/v1/ayah/'+ref+'/en.transliteration').then(function(r){return r.json()})])}))
+ .then(function(all){rLoaded=true;rAudio=all.map(function(x){return 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/'+x[0].data.number+'.mp3'});
+  el('rabbanaBody').innerHTML=all.map(function(x,i){return '<div class="card" style="margin:0 0 12px;cursor:default"><b style="color:#e8c766">'+(i+1)+'/40 · '+rRefs[i]+'</b> <button class="btn" style="float:right;width:44px;height:44px;border-radius:50%;padding:0" onclick="playR('+i+')">▶</button>'
+  +'<p class="ar" style="font-size:29px">'+esc(x[0].data.text)+'</p><p class="muted"><i>'+esc(x[2].data.text)+'</i></p><p>'+esc(x[1].data.text)+'</p></div>'}).join('')})
+ .catch(function(){el('rabbanaBody').innerHTML='<div class="card" onclick="openRabbana()">Tap again</div>'})}
+function playR(i){stopAudio();currentAudio=new Audio(rAudio[i]);currentAudio.play()}
+function playAllRabbana(){if(!rAudio.length)return openRabbana();stopAudio();var i=0;
+ (function next(){if(i>=rAudio.length)return;currentAudio=new Audio(rAudio[i++]);currentAudio.onended=next;currentAudio.onerror=next;currentAudio.play()})()}
+
+// QURAN
+var qMode='surah',qPage=1,qSurah=1,qAudio=[],qEd=false;
+function tabs(){el('qTabSurah').className=qMode=='surah'?'btn':'btn2';el('qTabPage').className=qMode=='page'?'btn':'btn2';
+ el('qTabSurah').style.flex=1;el('qTabPage').style.flex=1}
+function openQuran(){openPage('quranPage');loadEd();qMode=='surah'?loadSurahList():loadQuranPage(qPage)}
+function reloadQuran(){qMode=='page'?loadQuranPage(qPage):(el('quranBody').dataset.surah&&openSurah(qSurah))}
+function langName(c){try{return new Intl.DisplayNames(['en'],{type:'language'}).of(c)}catch(e){return c}}
+function loadEd(){if(qEd)return;qEd=true;
+ fetch('https://api.alquran.cloud/v1/edition?type=translation&format=text').then(function(r){return r.json()}).then(function(d){
+  var by={};d.data.forEach(function(e){if(!by[e.language]||e.identifier=='en.sahih')by[e.language]=e});
+  el('qTrans').innerHTML=Object.values(by).sort(function(a,b){return langName(a.language).localeCompare(langName(b.language))})
+  .map(function(e){return '<option value="'+e.identifier+'" '+(e.language=='en'?'selected':'')+'>'+esc(langName(e.language))+'</option>'}).join('')});
+ fetch('https://api.alquran.cloud/v1/edition?format=audio&language=ar&type=versebyverse').then(function(r){return r.json()}).then(function(d){
+  el('qReciter').innerHTML=d.data.map(function(e){return '<option value="'+e.identifier+'">'+esc(e.englishName)+'</option>'}).join('')});}
+function qURL(n){return 'https://cdn.islamic.network/quran/audio/128/'+el('qReciter').value+'/'+n+'.mp3'}
+function loadSurahList(){el('quranBody').dataset.surah='';el('quranBody').innerHTML='<div class="card">Loading 114 Surah</div>';
+ fetch('https://api.alquran.cloud/v1/surah').then(function(r){return r.json()}).then(function(d){
+  el('quranBody').innerHTML=d.data.map(function(s){return '<div class="card" style="margin:0 0 12px" onclick="openSurah('+s.number+')"><span class="ar" style="float:right;font-size:26px;color:#e8c766">'+esc(s.name)+'</span><b>'+s.number+'. '+esc(s.englishName)+'</b><div class="muted">'+esc(s.englishNameTranslation)+' · '+s.numberOfAyahs+' Ayahs</div></div>'}).join('')})}
+function ayah(a,t,i){return '<div class="card" style="margin:0 0 12px;cursor:default"><b style="color:#e8c766">'+a.numberInSurah+'</b><button class="btn" style="float:right;width:44px;height:44px;border-radius:50%;padding:0" onclick="playA('+i+')">▶</button><p class="ar" style="font-size:30px">'+esc(a.text)+'</p><p>'+esc(t?t.text:'')+'</p></div>'}
+function openSurah(n){qSurah=n;el('quranBody').dataset.surah=n;el('quranBody').innerHTML='<div class="card">Loading</div>';scrollTo(0,0);
+ Promise.all([fetch('https://api.alquran.cloud/v1/surah/'+n+'/quran-uthmani').then(function(r){return r.json()}),
+ fetch('https://api.alquran.cloud/v1/surah/'+n+'/'+el('qTrans').value).then(function(r){return r.json()})])
+ .then(function(x){var ar=x[0].data,tr=x[1].data;qAudio=ar.ayahs.map(function(a){return qURL(a.number)});
+  el('quranBody').innerHTML='<div class="card" style="margin:0 0 12px" onclick="loadSurahList()">‹ <b>All Surah</b></div>'
+  +'<div class="card" style="margin:0 0 12px;text-align:center;cursor:default"><div class="ar" style="text-align:center;font-size:40px;color:#e8c766">'+esc(ar.name)+'</div><h2>'+ar.number+'. '+esc(ar.englishName)+'</h2>'
+  +'<button class="btn" onclick="playAllA()">▶ Play All</button> <button class="btn2" onclick="stopAudio()">■ Stop</button></div>'
+  +(n!=1&&n!=9?'<p class="ar" style="text-align:center;font-size:30px;color:#e8c766">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>':'')
+  +ar.ayahs.map(function(a,i){return ayah(a,tr.ayahs[i],i)}).join('')})}
+function loadQuranPage(p){qPage=Math.max(1,Math.min(604,p));el('quranBody').innerHTML='<div class="card">Loading Page '+qPage+'</div>';scrollTo(0,0);
+ Promise.all([fetch('https://api.alquran.cloud/v1/page/'+qPage+'/quran-uthmani').then(function(r){return r.json()}),
+ fetch('https://api.alquran.cloud/v1/page/'+qPage+'/'+el('qTrans').value).then(function(r){return r.json()})])
+ .then(function(x){var ar=x[0].data,tr=x[1].data;qAudio=ar.ayahs.map(function(a){return qURL(a.number)});
+  el('quranBody').innerHTML='<div style="display:flex;gap:8px;margin-bottom:12px"><button class="btn2" style="flex:1" onclick="loadQuranPage(qPage-1)">‹ Prev</button>'
+  +'<input id="qp" type="number" value="'+qPage+'" style="width:70px;text-align:center;border-radius:12px;background:#0a453f;color:#fff;border:1px solid #1d6a61">'
+  +'<button class="btn" onclick="loadQuranPage(parseInt(el(\'qp\').value)||1)">Go</button>'
+  +'<button class="btn2" style="flex:1" onclick="loadQuranPage(qPage+1)">Next ›</button></div>'
+  +'<div style="background:#fff8e7;color:#111;border:3px double #c99700;border-radius:18px;padding:22px"><div style="text-align:center;color:#8a6d1f;font-weight:700">MADINAH MUSHAF · PAGE '+qPage+'/604</div>'
+  +'<p dir="rtl" class="ar" style="font-size:29px;text-align:justify">'+ar.ayahs.map(function(a){return esc(a.text)+' ۝'+a.numberInSurah}).join(' ')+'</p></div>'
+  +'<button class="btn" style="width:100%;margin:14px 0" onclick="playAllA()">▶ Play This Page</button><h3>Translation</h3>'
+  +ar.ayahs.map(function(a,i){return ayah(a,tr.ayahs[i],i)}).join('')})}
+function playA(i){stopAudio();currentAudio=new Audio(qAudio[i]);currentAudio.play()}
+function playAllA(){stopAudio();var i=0;(function next(){if(i>=qAudio.length)return;currentAudio=new Audio(qAudio[i++]);currentAudio.onended=next;currentAudio.onerror=next;currentAudio.play()})()}
+
+// HISN
+var hisn=[];
+function findArr(o){if(Array.isArray(o))return o;if(o&&typeof o=='object')for(var k in o){var a=findArr(o[k]);if(a.length&&typeof a[0]=='object')return a}return[]}
+function pick(o,w){for(var i=0;i<w.length;i++)for(var k in o)if(k.toUpperCase().indexOf(w[i])>-1&&o[k])return o[k];return''}
+function openHisn(){openPage('hisnPage');if(hisn.length)return;el('hisnList').innerHTML='<div class="card">Loading</div>';
+ Promise.all([fetch('https://www.hisnmuslim.com/api/en/husn_en.json').then(function(r){return r.json()}),
+ fetch('https://www.hisnmuslim.com/api/ar/husn_ar.json').then(function(r){return r.json()})])
+ .then(function(x){var en=findArr(x[0]),ar=findArr(x[1]);
+  hisn=en.map(function(c,i){return{id:pick(c,['ID'])||i+1,en:pick(c,['TITLE','TEXT']),ar:ar[i]?pick(ar[i],['TITLE','TEXT']):''}});showHisn('')})
+ .catch(function(){el('hisnList').innerHTML='<div class="card" onclick="hisn=[];openHisn()">Tap again</div>'})}
+function showHisn(q){q=(q||'').toLowerCase();
+ el('hisnList').innerHTML=hisn.filter(function(c){return !q||c.en.toLowerCase().indexOf(q)>-1||String(c.id)==q})
+ .map(function(c){return '<div class="card" onclick="openHisnCh('+c.id+')"><span class="muted">'+c.id+'</span> <b>'+esc(c.en)+'</b><div class="ar" style="font-size:22px;color:#00e676">'+esc(c.ar)+'</div></div>'}).join('')}
+function openHisnCh(id){var ch=hisn.find(function(c){return c.id==id})||{};el('hisnList').innerHTML='<div class="card">Loading</div>';scrollTo(0,0);
+ Promise.all([fetch('https://www.hisnmuslim.com/api/en/'+id+'.json').then(function(r){return r.json()}),
+ fetch('https://www.hisnmuslim.com/api/ar/'+id+'.json').then(function(r){return r.json()})])
+ .then(function(x){var en=findArr(x[0]),ar=findArr(x[1]);
+  el('hisnList').innerHTML='<div class="card" onclick="showHisn(\'\')">‹ <b>All Chapters</b></div><div class="card"><b>'+id+'. '+esc(ch.en)+'</b><div class="ar" style="font-size:26px;color:#00e676">'+esc(ch.ar)+'</div></div>'
+  +en.map(function(d,i){var arab=pick(d,['ARABIC_TEXT'])||(ar[i]?pick(ar[i],['ARABIC_TEXT','TEXT']):'');
+   var tr=pick(d,['TRANSLATED','ENGLISH']),tl=pick(d,['TRANSLITERATED']),au=pick(d,['AUDIO']),rp=pick(d,['REPEAT']);
+   return '<div class="card" style="cursor:default"><b style="color:#00e676">'+(i+1)+(rp?' · Repeat '+rp+'x':'')+'</b><p class="ar" style="font-size:25px">'+esc(arab)+'</p>'
+   +(tl?'<p class="muted"><i>'+esc(tl)+'</i></p>':'')+(tr?'<p>'+esc(tr)+'</p>':'')
+   +(au?'<audio controls style="width:100%" src="'+esc(au)+'"></audio>':'')+'</div>'}).join('')})}
+
+// CALENDAR
+var calA=new Date(),calS=new Date();
+function goToday(){calA=new Date();calS=new Date();renderCal()}
+function moveMonth(d){calA=new Date(calA.getFullYear(),calA.getMonth()+d,1);calS=new Date(calA);renderCal()}
+function pickDate(t){calS=new Date(t);renderCal()}
+function renderCal(){var y=calA.getFullYear(),m=calA.getMonth(),first=new Date(y,m,1),last=new Date(y,m+1,0).getDate();
+ el('calTitle').innerText=first.toLocaleDateString('en',{month:'long',year:'numeric'});
+ var hd=new Date(calS);hd.setDate(hd.getDate()+S.dateCorr);
+ el('calSub').innerText=calS.toLocaleDateString('en',{month:'long',day:'numeric',year:'numeric'})+' | '+hDay(hd)+' '+hijriMonths[hNum(hd,{month:'numeric'})-1]+' '+hNum(hd,{year:'numeric'})+' AH';
+ var html='';for(var i=0;i<first.getDay();i++)html+='<div></div>';
+ for(var d=1;d<=last;d++){var dt=new Date(y,m,d),h2=new Date(dt);h2.setDate(h2.getDate()+S.dateCorr);
+  html+='<div class="day '+(dt.toDateString()==calS.toDateString()?'selDay':'')+'" onclick="pickDate('+dt.getTime()+')">'+d+'<small>'+hDay(h2)+'</small></div>'}
+ el('calDays').innerHTML=html;el('prayerBox').innerHTML='<div class="card">Loading</div>';
+ fetch('https://api.aladhan.com/v1/timings/'+Math.floor(calS/1000)+'?latitude='+lat+'&longitude='+lon+'&method='+S.method)
+ .then(function(r){return r.json()}).then(function(r){var t=r.data.timings;
+  el('prayerBox').innerHTML=order.map(function(n){return '<div class="row"><span>'+mpIcon(icons[n])+'</span><span>'+n+'</span><span class="t">'+to12(shift(t[n],S.adjust+S.dst*60))+'</span></div>'}).join('')})}
+
+// NAWAWI
+var naw=[],nawLoaded=false;
+var nawTitles=['Actions are by intentions','Islam, Iman and Ihsan','Islam is built on five','Creation and decree','Rejection of innovations','Halal and haram are clear','Religion is sincere advice','Fight until they testify','Avoid what I forbid','Allah is Pure','Leave doubt','Leave what does not concern you','Love for your brother','Blood of a Muslim','Speak good','Do not get angry','Excellence','Fear Allah','Guard Allah','Modesty','Be steadfast','Halal and haram','Purity is half of faith','No oppression','Charity','Every joint owes charity','Good character','Hold to Sunnah','Gates of goodness','Limits of Allah','Renounce world','No harm','Proof on claimant','Change evil','Brotherhood','Relieve hardship','Quran and remembrance','Deeds recorded','Draw near to Allah','Mistake overlooked','Stranger in world','Desires follow revelation','Allah forgiveness'];
+function fetchFb(urls){return new Promise(function(res,rej){var i=0;(function next(){
+ if(i>=urls.length)return rej();fetch(urls[i++]).then(function(r){if(!r.ok)throw 0;return r.json()}).then(res).catch(next)})()})}
+function openNawawi(){openPage('nawawiPage');if(nawLoaded)return showNawawi('');el('nawawiBody').innerHTML='<div class="card">Loading</div>';
+ Promise.all([
+ fetchFb(['https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-nawawi.min.json','https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/ara-nawawi.json']),
+ fetchFb(['https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-nawawi.min.json','https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/eng-nawawi.json'])])
+ .then(function(x){naw=x[0].hadiths.map(function(h,i){return{num:h.hadithnumber||i+1,ar:h.text,en:x[1].hadiths[i]?x[1].hadiths[i].text:'',title:nawTitles[i]}});
+  nawLoaded=true;showNawawi('')})
+ .catch(function(){el('nawawiBody').innerHTML='<div class="card" onclick="openNawawi()">Tap again</div>'})}
+function showNawawi(q){if(!nawLoaded)return;q=(q||'').toLowerCase();
+ el('nawawiBody').innerHTML=naw.filter(function(h){return !q||String(h.num)==q||h.title.toLowerCase().indexOf(q)>-1||h.en.toLowerCase().indexOf(q)>-1})
+ .map(function(h){var i=naw.indexOf(h);return '<div class="card" style="margin:0 0 12px;cursor:default"><b style="color:#e8c766">Hadith '+h.num+'/42</b>'
+ +'<button class="btn" style="float:right;width:44px;height:44px;border-radius:50%;padding:0" onclick="speakText(naw['+i+'].ar)">▶</button>'
+ +'<h3>'+esc(h.title)+'</h3><p class="ar" style="font-size:26px">'+esc(h.ar)+'</p><p style="line-height:1.7">'+esc(h.en)+'</p></div>'}).join('')}
+
+// NAMES
+var allNames=[];
+function openNames(){openPage('namesPage');if(allNames.length)return;el('nameList').innerHTML='<div class="card">Loading 99 Names</div>';
+ fetch('https://api.aladhan.com/v1/asmaAlHusna').then(function(r){return r.json()}).then(function(d){
+  allNames=d.data;showNames('')}).catch(function(){el('nameList').innerHTML='<div class="card" onclick="openNames()">Tap again</div>'})}
+function showNames(q){q=(q||'').toLowerCase();
+ el('nameList').innerHTML='<div class="names">'+allNames.filter(function(n){
+  return !q||n.transliteration.toLowerCase().indexOf(q)>-1||n.en.meaning.toLowerCase().indexOf(q)>-1})
+ .map(function(n){return '<div class="name"><div class="muted">'+n.number+'</div><div class="ar" style="text-align:center;font-size:32px;color:#00e676">'+esc(n.name)+'</div><b>'+esc(n.transliteration)+'</b><div class="muted">'+esc(n.en.meaning)+'</div></div>'}).join('')+'</div>'}
+
+// LANGUAGE
+var langs=[['en','English'],['ar','Arabic'],['tl','Tagalog'],['de','Deutsch'],['fr','Francais'],['zh','Chinese'],['ja','Japanese'],['tw','Taiwan Chinese'],['ko','Korean'],['vi','Vietnamese'],['th','Thai'],['bn','Bangla'],['hi','Hindi'],['km','Khmer'],['ms','Bahasa Melayu'],['id','Bahasa Indonesia']];
+var langMap={en:'en',ar:'ar',tl:'tl',de:'de',fr:'fr',zh:'zh-CN',ja:'ja',tw:'zh-TW',ko:'ko',vi:'vi',th:'th',bn:'bn',hi:'hi',km:'km',ms:'ms',id:'id'};
+el('langList').innerHTML=langs.map(function(l){return '<div class="card" onclick="setLang(\''+l[0]+'\',\''+l[1]+'\')"><b>'+l[1]+'</b></div>'}).join('');
+function setLang(code,name){document.body.dir=code=='ar'?'rtl':'ltr';
+ var walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nodes=[];
+ while(walk.nextNode())nodes.push(walk.currentNode);
+ var texts={};nodes.forEach(function(n){if(n._o===undefined)n._o=n.nodeValue;var t=n._o.trim();
+  if(t.length>1&&/[A-Za-z]/.test(t)&&!/[\u0600-\u06FF]/.test(t)&&t!='MUSLIM PRAYER PRO')texts[t]=1});
+ if(code=='en'){nodes.forEach(function(n){n.nodeValue=n._o});el('curLang').innerText=name;openPage('settingsPage');return}
+ openPage('settingsPage');el('curLang').innerText=name+' translating...';
+ var list=Object.keys(texts),cache={};try{cache=JSON.parse(localStorage.getItem('tr_'+code)||'{}')}catch(e){}
+ var need=list.filter(function(t){return !cache[t]}),chunks=[],cur=[];
+ need.forEach(function(t){if(cur.join(' |~| ').length+t.length>420){chunks.push(cur);cur=[]}cur.push(t)});
+ if(cur.length)chunks.push(cur);var i=0;
+ function done(){localStorage.setItem('tr_'+code,JSON.stringify(cache));
+  nodes.forEach(function(n){var t=n._o.trim();if(cache[t])n.nodeValue=n._o.replace(t,cache[t])});
+  el('curLang').innerText=name;alert('Translated to '+name)}
+ (function next(){if(i>=chunks.length)return done();var chunk=chunks[i++];
+  fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(chunk.join(' |~| '))+'&langpair=en|'+langMap[code])
+  .then(function(r){return r.json()}).then(function(d){
+   var parts=((d.responseData||{}).translatedText||'').split(/\s*\|\s*~\s*\|\s*/);
+   chunk.forEach(function(t,j){cache[t]=parts[j]||t});
+   el('curLang').innerText=name+' '+Math.round(i/chunks.length*100)+'%';next()})
+  .catch(function(){chunk.forEach(function(t){cache[t]=t});next()})})()}
+updateQibla();
+</script></body></html><style>
+#featureGrid{grid-template-columns:1fr 1fr!important;gap:10px!important}
+#featureGrid>div{position:relative!important;height:92px!important;background:#16423d!important;border-radius:18px!important;text-align:left!important;padding:58px 14px 0!important;font-size:15px!important;font-weight:600!important;color:#fff!important;box-sizing:border-box!important}
+#featureGrid>div>span{position:absolute!important;right:12px!important;top:12px!important;display:block!important}
+#featureGrid .mpIcon{width:44px!important;height:44px!important}
+</style>
+<script>
+(function(){
+function fmt(t){var p=t.split(':'),h=+p[0];return (h%12||12)+':'+p[1]+' '+(h>=12?'PM':'AM')}
+fetch('https://api.aladhan.com/v1/timings?latitude=14.5378&longitude=120.9937&method=3')
+.then(function(r){return r.json()})
+.then(function(d){
+ var T=d.data.timings;
+ var list=[['Fajr',T.Fajr],['Dhuhr',T.Dhuhr],['Asr',T.Asr],['Maghrib',T.Maghrib],['Isha',T.Isha]];
+ var now=new Date(),mins=now.getHours()*60+now.getMinutes(),next=null;
+ list.forEach(function(x){var p=x[1].split(':');
+  if(!next&&+p[0]*60+ +p[1]>mins)next=x});
+ if(!next)next=list[0];
+ var bar=document.getElementById('bar');
+ if(bar)bar.textContent='● '+next[0]+' '+fmt(next[1])+' · Pasay City';
+ var pl=document.getElementById('prayerList');
+ if(pl)pl.innerHTML='<div style="display:flex;justify-content:space-between;padding:10px 4px 2px;text-align:center">'
+  +list.map(function(x){
+   var on=x[0]===next[0]?'color:#22c55e;font-weight:700':'';
+   return '<div style="'+on+'"><div style="font-size:11px;opacity:.8">'+x[0]
+   +'</div><div style="font-size:13px">'+fmt(x[1])+'</div></div>'}).join('')
+  +'</div>';
+});
+})();
+</script><style>
+body{font-size:14px!important}
+h1,h2{font-size:20px!important}
+#featureGrid>div{font-size:13px!important;height:80px!important;padding-top:50px!important}
+#featureGrid .mpIcon{width:38px!important;height:38px!important}
+</style>
+<script>
+(function(){
+function fmt(t){var p=t.split(':'),h=+p[0];return (h%12||12)+':'+p[1]+' '+(h>=12?'PM':'AM')}
+var days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+var mos=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var now=new Date();
+var dateTxt=days[now.getDay()]+', '+mos[now.getMonth()]+' '+now.getDate()+', '+now.getFullYear();
+document.querySelectorAll('body *').forEach(function(el){
+ if(el.children.length===0&&el.textContent.trim()===mos[now.getMonth()]+' '+now.getDate())
+  el.textContent=dateTxt;
+});
+fetch('https://api.aladhan.com/v1/timings?latitude=14.5378&longitude=120.9937&method=3')
+.then(function(r){return r.json()})
+.then(function(d){
+ var T=d.data.timings;
+ var list=[['Fajr',T.Fajr],['Sunrise',T.Sunrise],['Dhuhr',T.Dhuhr],['Asr',T.Asr],['Maghrib',T.Maghrib],['Isha',T.Isha]];
+ var mins=now.getHours()*60+now.getMinutes(),next=null;
+ list.forEach(function(x){var p=x[1].split(':');
+  if(!next&&x[0]!='Sunrise'&&+p[0]*60+ +p[1]>mins)next=x});
+ if(!next)next=list[0];
+ document.querySelectorAll('body *').forEach(function(el){
+  if(el.children.length===0&&el.textContent.trim().indexOf('Next')>-1&&el.textContent.length<10)
+   el.textContent='● Next: '+next[0]+' '+fmt(next[1]);
+ });
+ var bar=document.getElementById('bar');
+ if(bar)bar.textContent='● '+next[0]+' '+fmt(next[1])+' · Pasay City';
+ var pl=document.getElementById('prayerList');
+ if(pl)pl.innerHTML='<div style="background:#0b3d36;border-radius:16px;padding:6px 14px;margin:8px 0">'
+  +list.map(function(x){
+   var on=x[0]===next[0]?'color:#22c55e;font-weight:700':'';
+   return '<div style="display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px solid #ffffff22;font-size:13px;'+on
+   +'"><span>'+x[0]+'</span><b>'+fmt(x[1])+'</b></div>'}).join('')
+  +'</div>';
+});
+})();
+</script><script>
+(function(){
+var page=document.createElement('section');
+page.id='shahadaPage2';
+page.style.display='none';
+page.innerHTML=
+'<div class="head"><button id="shBack">←</button> Shahada</div>'
++'<div style="padding:14px;font-size:13px;line-height:1.6;color:#fff">'
++'<div style="background:linear-gradient(145deg,#0a7a42,#01332f);border-radius:18px;padding:20px 14px;text-align:center">'
++'<div style="font-size:26px;line-height:2" dir="rtl">أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا ٱللَّٰهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ ٱللَّٰهِ</div>'
++'<div style="margin-top:10px;font-weight:600">Ash-hadu an la ilaha illallah,<br>wa ash-hadu anna Muhammadan rasulullah</div></div>'
++'<div style="background:#0b3d36;border-radius:16px;padding:14px;margin-top:12px"><b style="color:#22c55e">Kahulugan</b><br>Sumasaksi ako na walang ibang diyos na dapat sambahin maliban kay Allah, at sumasaksi ako na si Muhammad ﷺ ay Sugo ni Allah.</div>'
++'<div style="background:#0b3d36;border-radius:16px;padding:14px;margin-top:12px"><b style="color:#22c55e">Ano ang Shahada?</b><br>Ito ang unang haligi ng Islam at pintuan ng pagpasok sa Islam. Binibigkas ito nang may paniniwala sa puso at pag-unawa sa kahulugan nito.</div>'
++'<div style="background:#0b3d36;border-radius:16px;padding:14px;margin-top:12px"><b style="color:#22c55e">Dalawang bahagi</b><br><b>1. La ilaha illallah</b> — Walang diyos na karapat-dapat sambahin maliban kay Allah.<br><br><b>2. Muhammadur rasulullah</b> — Si Muhammad ﷺ ay huling Sugo ni Allah, at sinusunod ang kanyang gabay.</div>'
++'<div style="background:#0b3d36;border-radius:16px;padding:14px;margin-top:12px"><b style="color:#22c55e">Paano bigkasin</b><br>Ash-ha-du an laa i-laa-ha il-lal-laah<br>wa ash-ha-du an-na Mu-ham-ma-dan ra-suu-lul-laah</div>'
++'</div>';
+document.body.appendChild(page);
+document.getElementById('shBack').onclick=function(){
+ page.style.display='none';
+ var home=document.getElementById('homePage');
+ if(home)home.style.display='block';
+ window.scrollTo(0,0);
+};
+var grid=document.getElementById('featureGrid');
+if(grid)Array.prototype.forEach.call(grid.children,function(card){
+ if(card.textContent.trim().indexOf('Shahada')>-1){
+  card.removeAttribute('onclick');
+  card.onclick=function(){
+   document.querySelectorAll('section').forEach(function(s){s.style.display='none'});
+   page.style.display='block';
+   window.scrollTo(0,0);
+  };
+ }
+});
+})();
+</script><style>
+.arabicTxt{font-family:'Amiri','Traditional Arabic',serif!important;font-size:24px!important;line-height:2!important;font-weight:400!important}
+</style>
+<script>
+(function(){
+var page=document.getElementById('shahadaPage2');
+if(!page)return;
+page.innerHTML=
+'<div class="head"><button id="shBack2">←</button> Shahada</div>'
++'<div style="padding:14px;font-size:13px;line-height:1.6;color:#fff">'
++'<div style="background:linear-gradient(145deg,#0a7a42,#01332f);border-radius:18px;padding:20px 14px;text-align:center">'
++'<div class="arabicTxt" dir="rtl">أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا ٱللَّٰهُ</div>'
++'<div class="arabicTxt" dir="rtl">وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ ٱللَّٰهِ</div>'
++'<div style="margin-top:10px;font-weight:600;font-size:13px">Ash-hadu an la ilaha illallah,<br>wa ash-hadu anna Muhammadan rasulullah</div></div>'
++'<div style="background:#0b3d36;border-radius:16px;padding:14px;margin-top:12px"><b style="color:#22c55e">Meaning</b><br>I bear witness that there is no god worthy of worship except Allah, and I bear witness that Muhammad ﷺ is the Messenger of Allah.</div>'
++'<div style="background:#0b3d36;border-radius:16px;padding:14px;margin-top:12px"><b style="color:#22c55e">What is the Shahada?</b><br>It is the first pillar of Islam and the door to entering Islam. It is spoken with belief in the heart and understanding of its meaning.</div>'
++'<div style="background:#0b3d36;border-radius:16px;padding:14px;margin-top:12px"><b style="color:#22c55e">The Two Parts</b><br><b>1. La ilaha illallah</b> — There is no god worthy of worship except Allah.<br><br><b>2. Muhammadur rasulullah</b> — Muhammad ﷺ is the final Messenger of Allah, and his guidance is followed.</div>'
++'<div style="background:#0b3d36;border-radius:16px;padding:14px;margin-top:12px"><b style="color:#22c55e">How to Pronounce</b><br>Ash-ha-du an laa i-laa-ha il-lal-laah<br>wa ash-ha-du an-na Mu-ham-ma-dan ra-suu-lul-laah</div>'
++'</div>';
+document.getElementById('shBack2').onclick=function(){
+ page.style.display='none';
+ var home=document.getElementById('homePage');
+ if(home)home.style.display='block';
+ window.scrollTo(0,0);
+};
+})();
+</script><style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=Amiri:wght@400;700&display=swap');
+body,body *{font-family:'Inter',Arial,sans-serif!important}
+body{font-size:14px!important;line-height:1.5!important}
+h1,h2,h3,.head,#featureGrid>div{font-family:'Poppins','Inter',sans-serif!important}
+h1{font-size:22px!important;font-weight:700!important}
+h2{font-size:18px!important;font-weight:600!important}
+h3{font-size:15px!important;font-weight:600!important}
+.head{font-size:17px!important;font-weight:600!important}
+#featureGrid>div{font-size:13px!important;font-weight:600!important}
+button{font-family:'Inter',Arial,sans-serif!important;font-size:13px!important}
+input,select{font-family:'Inter',Arial,sans-serif!important;font-size:13px!important}
+.arabicTxt,[dir="rtl"]{font-family:'Amiri','Traditional Arabic',serif!important;font-size:24px!important;line-height:2!important;font-weight:400!important}
+</style><style>
+.arabicTxt,[dir="rtl"]{font-family:inherit!important;font-size:26px!important;line-height:2!important}
+</style>
+<script>
+(function(){
+var mos=['January','February','March','April','May','June','July','August','September','October','November','December'];
+document.querySelectorAll('body *').forEach(function(el){
+ if(el.children.length===0){
+  var t=el.textContent.trim();
+  mos.forEach(function(m){
+   if(t.indexOf(m)>-1&&t.length<40){
+    el.style.fontSize='13px';
+    el.style.fontWeight='500';
+   }
+  });
+ }
+});
+})();
+</script><style>
+@import url('https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&display=swap');
+.arabicTxt,[dir="rtl"]{
+ font-family:'Scheherazade New','Amiri Quran','Traditional Arabic',serif!important;
+ font-size:28px!important;
+ line-height:2.2!important;
+ font-weight:400!important;
+ letter-spacing:0!important;
+}
+</style><style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap');
+.arabicTxt,[dir="rtl"]{
+ font-family:'Amiri Quran','Scheherazade New',serif!important;
+ font-size:30px!important;
+ line-height:2.2!important;
+ font-weight:400!important;
+ letter-spacing:0!important;
+}
+</style><style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap');
+.arabicTxt,[dir="rtl"]{
+ font-family:'Amiri Quran','Scheherazade New',serif!important;
+ font-size:30px!important;
+ line-height:2.2!important;
+ font-weight:400!important;
+ letter-spacing:0!important;
+}
+</style><script>
+(function(){
+var link=document.createElement('link');
+link.rel='stylesheet';
+link.href='https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap';
+document.head.appendChild(link);
+function fix(){
+ document.querySelectorAll('body *').forEach(function(el){
+  if(el.children.length===0&&/[\u0600-\u06FF]/.test(el.textContent)){
+   el.style.setProperty('font-family',"'Amiri Quran',serif",'important');
+   el.style.setProperty('font-size','28px','important');
+   el.style.setProperty('line-height','2.1','important');
+  }
+ });
+}
+fix();
+var t;
+new MutationObserver(function(){
+ clearTimeout(t);t=setTimeout(fix,300);
+}).observe(document.body,{childList:true,subtree:true});
+})();
+</script><script>
+(function(){
+var S=JSON.parse(localStorage.getItem('mpSettings')||'{}');
+S.city=S.city||'Pasay City';S.lat=S.lat||14.5378;S.lon=S.lon||120.9937;
+S.method=S.method||3;S.school=S.school||0;S.hour12=S.hour12!==false;
+var page=document.createElement('section');
+page.id='settingsPage2';page.style.display='none';
+page.innerHTML=
+'<div class="head"><button id="setBack">←</button> Settings</div>'
++'<div style="padding:14px;font-size:13px;color:#fff;line-height:1.6">'
++'<div style="background:#0b3d36;border-radius:16px;padding:14px">'
++'<b style="color:#22c55e">Location</b><br>'
++'<select id="setCity" style="width:100%;padding:10px;border-radius:10px;margin-top:6px">'
++'<option>Pasay City</option><option>Manila</option><option>Quezon City</option><option>Cebu City</option><option>Davao City</option><option>Makkah</option><option>Madinah</option></select>'
++'<button id="setGps" style="width:100%;padding:11px;border:0;border-radius:10px;background:#22c55e;color:#fff;font-weight:600;margin-top:10px">📍 Use My Location</button>'
++'</div>'
++'<div style="background:#0b3d36;border-radius:16px;padding:14px;margin-top:12px">'
++'<b style="color:#22c55e">Calculation Method</b><br>'
++'<select id="setMethod" style="width:100%;padding:10px;border-radius:10px;margin-top:6px">'
++'<option value="3">Muslim World League</option><option value="2">ISNA (North America)</option><option value="5">Egyptian</option><option value="4">Umm Al-Qura, Makkah</option><option value="1">Karachi</option><option value="8">Gulf Region</option></select>'
++'<br><br><b style="color:#22c55e">Asr Madhab</b><br>'
++'<select id="setSchool" style="width:100%;padding:10px;border-radius:10px;margin-top:6px">'
++'<option value="0">Shafi / Maliki / Hanbali</option><option value="1">Hanafi</option></select>'
++'<br><br><b style="color:#22c55e">Time Format</b><br>'
++'<select id="setHour" style="width:100%;padding:10px;border-radius:10px;margin-top:6px">'
++'<option value="12">12-hour (3:10 PM)</option><option value="24">24-hour (15:10)</option></select>'
++'</div>'
++'<button id="setSave" style="width:100%;padding:13px;border:0;border-radius:12px;background:#22c55e;color:#fff;font-weight:700;margin-top:14px">Save Settings</button>'
++'<div id="setMsg" style="text-align:center;margin-top:10px;color:#22c55e"></div>'
++'</div>';
+document.body.appendChild(page);
+var cities={'Pasay City':[14.5378,120.9937],'Manila':[14.5995,120.9842],'Quezon City':[14.676,121.0437],'Cebu City':[10.3157,123.8854],'Davao City':[7.1907,125.4553],'Makkah':[21.4225,39.8262],'Madinah':[24.4672,39.6111]};
+function load(){
+ document.getElementById('setCity').value=S.city;
+ document.getElementById('setMethod').value=S.method;
+ document.getElementById('setSchool').value=S.school;
+ document.getElementById('setHour').value=S.hour12?'12':'24';
+}
+function fmt(t){
+ var p=t.split(':'),h=+p[0];
+ if(!S.hour12)return t;
+ return (h%12||12)+':'+p[1]+' '+(h>=12?'PM':'AM');
+}
+window.mpApplySettings=function(){
+ fetch('https://api.aladhan.com/v1/timings?latitude='+S.lat+'&longitude='+S.lon+'&method='+S.method+'&school='+S.school)
+ .then(function(r){return r.json()})
+ .then(function(d){
+  var T=d.data.timings;
+  var list=[['Fajr',T.Fajr],['Sunrise',T.Sunrise],['Dhuhr',T.Dhuhr],['Asr',T.Asr],['Maghrib',T.Maghrib],['Isha',T.Isha]];
+  var now=new Date(),mins=now.getHours()*60+now.getMinutes(),next=null;
+  list.forEach(function(x){var p=x[1].split(':');
+   if(!next&&x[0]!='Sunrise'&&+p[0]*60+ +p[1]>mins)next=x});
+  if(!next)next=list[0];
+  var bar=document.getElementById('bar');
+  if(bar)bar.textContent='● '+next[0]+' '+fmt(next[1])+' · '+S.city;
+  var pl=document.getElementById('prayerList');
+  if(pl)pl.innerHTML='<div style="background:#0b3d36;border-radius:16px;padding:6px 14px;margin:8px 0">'
+   +list.map(function(x){
+    var on=x[0]===next[0]?'color:#22c55e;font-weight:700':'';
+    return '<div style="display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px solid #ffffff22;font-size:13px;'+on+'"><span>'+x[0]+'</span><b>'+fmt(x[1])+'</b></div>'}).join('')
+   +'</div>';
+ });
+};
+document.getElementById('setGps').onclick=function(){
+ var msg=document.getElementById('setMsg');msg.textContent='Getting location...';
+ navigator.geolocation.getCurrentPosition(function(pos){
+  S.lat=pos.coords.latitude;S.lon=pos.coords.longitude;S.city='My Location';
+  msg.textContent='Location found ✓ Tap Save';
+ },function(){msg.textContent='Location denied, pili na lang city';});
+};
+document.getElementById('setSave').onclick=function(){
+ var city=document.getElementById('setCity').value;
+ if(cities[city]){S.city=city;S.lat=cities[city][0];S.lon=cities[city][1]}
+ S.method=+document.getElementById('setMethod').value;
+ S.school=+document.getElementById('setSchool').value;
+ S.hour12=document.getElementById('setHour').value==='12';
+ localStorage.setItem('mpSettings',JSON.stringify(S));
+ window.mpApplySettings();
+ document.getElementById('setMsg').textContent='Saved ✓ Prayer times updated';
+};
+document.getElementById('setBack').onclick=function(){
+ page.style.display='none';
+ var home=document.getElementById('homePage');
+ if(home)home.style.display='block';
+ window.scrollTo(0,0);
+};
+function openSettings(){
+ document.querySelectorAll('section').forEach(function(s){s.style.display='none'});
+ load();page.style.display='block';window.scrollTo(0,0);
+}
+document.querySelectorAll('body *').forEach(function(el){
+ if(el.children.length<=2&&el.textContent.trim()==='Settings'){
+  var target=el.closest('button,div,a')||el;
+  target.removeAttribute('onclick');
+  target.onclick=function(e){e.preventDefault();openSettings()};
+ }
+});
+window.mpApplySettings();
+})();
+</script><script>
+(function(){
+function fix(){
+ document.querySelectorAll('body *').forEach(function(el){
+  if(el.children.length!==0)return;
+  var t=el.textContent.trim();
+  if(!t)return;
+  var ar=(t.match(/[\u0600-\u06FF]/g)||[]).length;
+  var la=(t.match(/[A-Za-z]/g)||[]).length;
+  if(ar>0&&la>0&&!el.dataset.mixFixed){
+   el.dataset.mixFixed='1';
+   el.innerHTML=t.replace(/([\u0600-\u06FF\s]+)/g,
+    '<span style="font-family:\'Amiri Quran\',serif;font-size:20px;line-height:1.4">$1</span>');
+   el.style.setProperty('font-family',"'Poppins','Inter',sans-serif",'important');
+   el.style.setProperty('font-size','15px','important');
+   el.style.setProperty('font-weight','600','important');
+   el.style.setProperty('line-height','1.4','important');
+  }else if(la>0&&ar===0){
+   if(/QUR'AN|SALAH|Fortress|Forty Hadith|Duas|Dhikr|Qibla|Names|Calendar|Mosque|Zakat|Ramadan|Shahada/.test(t)&&t.length<60){
+    el.style.setProperty('font-size','15px','important');
+    el.style.setProperty('font-weight','600','important');
+    el.style.setProperty('line-height','1.4','important');
+   }
+   if(/pages|chapters|Hadith ·|Play All|How to Perform|Translation/.test(t)){
+    el.style.setProperty('font-size','12px','important');
+    el.style.setProperty('font-weight','400','important');
+   }
+  }
+ });
+}
+fix();
+setInterval(fix,800);
+})();
+</script><script>
+(function(){
+function fix(){
+ document.querySelectorAll('body *').forEach(function(el){
+  var t=el.textContent.trim();
+  if(t.indexOf('Fortress of the')>-1&&t.length<60&&el.children.length<=1){
+   el.textContent='Fortress of the Muslim';
+   el.style.setProperty('font-family',"'Poppins','Inter',sans-serif",'important');
+   el.style.setProperty('font-size','15px','important');
+   el.style.setProperty('font-weight','600','important');
+  }
+ });
+}
+fix();
+setInterval(fix,800);
+})();
+</script><script>
+(function(){
+function fix(){
+ var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ var nodes=[];
+ while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(function(n){
+  if(n.nodeValue.indexOf('حصن')>-1||n.nodeValue.indexOf('المسلم')>-1){
+   n.nodeValue=n.nodeValue.replace(/[\u0600-\u06FF]+/g,'').trim();
+  }
+  if(n.nodeValue.trim()==='Fortress of the'){
+   n.nodeValue='Fortress of the Muslim';
+  }
+ });
+}
+fix();
+setInterval(fix,500);
+})();
+</script><script>
+(function(){
+var bad=[];
+document.querySelectorAll('[onclick]').forEach(function(el){
+ var oc=el.getAttribute('onclick')||'';
+ if(oc.indexOf('alert')>-1)
+  bad.push(el.textContent.trim().slice(0,30)+' → '+oc.slice(0,40));
+});
+var panel=document.createElement('div');
+panel.style.cssText='position:fixed;left:10px;right:10px;bottom:90px;z-index:9999;background:#111;color:#fff;border:2px solid #22c55e;border-radius:14px;padding:12px;font-size:12px;line-height:1.6;max-height:40vh;overflow:auto';
+panel.innerHTML='<b style="color:#22c55e">Button Checker</b> '
++'<button id="chkClose" style="float:right">✕</button><br>'
++(bad.length?'<b style="color:#facc15">Hindi pa tunay function ('+bad.length+'):</b><br>'+bad.join('<br>')
+:'<b style="color:#22c55e">Walang alert placeholder ✓</b>')
++'<br><br>Tap mo isa-isa lahat button, lalabas sa taas ano na-click mo.';
+document.body.appendChild(panel);
+document.getElementById('chkClose').onclick=function(){panel.remove()};
+var toast=document.createElement('div');
+toast.style.cssText='position:fixed;top:60px;left:50%;transform:translateX(-50%);z-index:9999;background:#22c55e;color:#fff;padding:8px 14px;border-radius:20px;font-size:12px;font-weight:600;display:none';
+document.body.appendChild(toast);
+document.addEventListener('click',function(e){
+ var t=(e.target.textContent||'').trim().slice(0,40);
+ if(!t)return;
+ toast.textContent='Clicked: '+t;
+ toast.style.display='block';
+ setTimeout(function(){toast.style.display='none'},1500);
+},true);
+})();
+</script><script>
+(function(){
+var sel=document.getElementById('setLang');
+if(!sel)return;
+var langs=[
+['en','English'],['ar','العربية (Arabic)'],['tl','Tagalog'],['id','Bahasa Indonesia'],
+['ms','Bahasa Melayu'],['ur','اردو (Urdu)'],['bn','বাংলা (Bengali)'],['tr','Türkçe (Turkish)'],
+['fa','فارسی (Persian)'],['ps','پښتو (Pashto)'],['hi','हिन्दी (Hindi)'],['fr','Français (French)'],
+['es','Español (Spanish)'],['de','Deutsch (German)'],['ru','Русский (Russian)'],
+['so','Soomaali (Somali)'],['ha','Hausa'],['sw','Kiswahili (Swahili)'],
+['ta','தமிழ் (Tamil)'],['te','తెలుగు (Telugu)'],['ml','മലയാളം (Malayalam)'],
+['zh','中文 (Chinese)'],['ja','日本語 (Japanese)'],['ko','한국어 (Korean)'],
+['it','Italiano (Italian)'],['pt','Português (Portuguese)'],['nl','Nederlands (Dutch)'],
+['sq','Shqip (Albanian)'],['bs','Bosanski (Bosnian)'],['uz','Oʻzbek (Uzbek)'],
+['kk','Қазақша (Kazakh)'],['az','Azərbaycan (Azerbaijani)'],['ku','Kurdî (Kurdish)'],
+['am','አማርኛ (Amharic)'],['th','ไทย (Thai)'],['vi','Tiếng Việt (Vietnamese)']
+];
+var current=sel.value;
+sel.innerHTML=langs.map(function(l){
+ return '<option value="'+l[0]+'">'+l[1]+'</option>';
+}).join('');
+sel.value=current||'en';
+})();
+</script><script>
+(function(){
+var page=document.getElementById('settingsPage2');
+var save=document.getElementById('setSave');
+if(!page||!save)return;
+var old=document.getElementById('langBox2');
+if(old)old.remove();
+var langs=[['en','English'],['ar','العربية (Arabic)'],['tl','Tagalog'],['id','Bahasa Indonesia'],['ms','Bahasa Melayu'],['ur','اردو (Urdu)'],['bn','বাংলা (Bengali)'],['tr','Türkçe (Turkish)'],['fa','فارسی (Persian)'],['ps','پښتو (Pashto)'],['hi','हिन्दी (Hindi)'],['fr','Français (French)'],['es','Español (Spanish)'],['de','Deutsch (German)'],['ru','Русский (Russian)'],['so','Soomaali (Somali)'],['ha','Hausa'],['sw','Kiswahili (Swahili)'],['ta','தமிழ் (Tamil)'],['te','తెలుగు (Telugu)'],['ml','മലയാളം (Malayalam)'],['zh','中文 (Chinese)'],['ja','日本語 (Japanese)'],['ko','한국어 (Korean)'],['it','Italiano (Italian)'],['pt','Português (Portuguese)'],['nl','Nederlands (Dutch)'],['sq','Shqip (Albanian)'],['bs','Bosanski (Bosnian)'],['uz','Oʻzbek (Uzbek)'],['kk','Қазақша (Kazakh)'],['az','Azərbaycan (Azerbaijani)'],['ku','Kurdî (Kurdish)'],['am','አማርኛ (Amharic)'],['th','ไทย (Thai)'],['vi','Tiếng Việt (Vietnamese)']];
+var S=JSON.parse(localStorage.getItem('mpSettings')||'{}');
+var box=document.createElement('div');
+box.id='langBox2';
+box.style.cssText='background:#0b3d36;border-radius:16px;padding:14px;margin:12px 0';
+box.innerHTML='<b style="color:#22c55e">Language</b><br>'
++'<select id="setLang2" style="width:100%;padding:10px;border-radius:10px;margin-top:6px;font-size:13px">'
++langs.map(function(l){return '<option value="'+l[0]+'">'+l[1]+'</option>'}).join('')
++'</select>';
+save.parentNode.insertBefore(box,save);
+var sel=document.getElementById('setLang2');
+sel.value=S.lang||'en';
+sel.onchange=function(){
+ S=JSON.parse(localStorage.getItem('mpSettings')||'{}');
+ S.lang=sel.value;
+ localStorage.setItem('mpSettings',JSON.stringify(S));
+ document.getElementById('setMsg').textContent='Language: '+sel.options[sel.selectedIndex].text+' ✓ Tap Save';
+};
+})();
+</script><script>
+(function(){
+function removeChecker(){
+ document.querySelectorAll('body div').forEach(function(el){
+  var t=el.textContent||'';
+  if(t.indexOf('Button Checker')>-1&&t.indexOf('Tap mo isa-isa')>-1){
+   el.remove();
+  }
+ });
+}
+removeChecker();
+setInterval(removeChecker,500);
+})();
+</script><script>
+(function(){
+if(document.getElementById('zakatPage2'))return;
+var cats=[
+['Money','Cash, bank, GCash, savings'],
+['Gold','Halaga ng gold mo sa PHP'],
+['Silver','Halaga ng silver mo sa PHP'],
+['Investments','Stocks, funds, crypto, etc.'],
+['Properties','Property na pang-benta / investment'],
+['Business','Paninda at business assets'],
+['Others','Iba pang zakatable assets'],
+['Agriculture','Ani / agriculture assets'],
+['Cattle','Hayop / livestock value']
+];
+var page=document.createElement('section');
+page.id='zakatPage2';page.style.display='none';
+page.style.cssText='display:none;background:#063f35;min-height:100vh;font-family:Inter,Arial,sans-serif';
+var rows=cats.map(function(c,i){
+ return '<div style="border-bottom:1px solid #ffffff22">'
+ +'<div class="zkRow" data-i="'+i+'" style="display:flex;align-items:center;padding:15px 14px;color:#fff;font-size:13px;cursor:pointer">'
+ +'<span style="flex:1;font-weight:500">'+c[0]+'</span>'
+ +'<span class="zkInfo" data-info="'+c[1]+'" style="color:#22c55e;border:1.5px solid #22c55e;border-radius:50%;width:20px;height:20px;text-align:center;line-height:18px;font-size:12px;margin-right:14px">i</span>'
+ +'<span class="zkVal" style="color:#22c55e">0.00 PHP</span>'
+ +'<span style="color:#22c55e;margin-left:10px">⌄</span></div>'
+ +'<div class="zkBox" style="display:none;padding:0 14px 14px">'
+ +'<input class="zkInput" type="number" inputmode="decimal" placeholder="Enter amount PHP" '
+ +'style="width:100%;box-sizing:border-box;padding:11px;border:0;border-radius:10px;font-size:13px;font-family:Inter,Arial,sans-serif">'
+ +'</div></div>';
+}).join('');
+page.innerHTML=
+'<div class="head"><button id="zkBack">←</button> Zakat Calculator</div>'
++rows
++'<div style="display:flex;justify-content:space-between;padding:15px 14px;background:#16a34a;color:#052e22;font-size:13px;font-weight:600"><span>Total Assets</span><span id="zkTotal">0.00 PHP</span></div>'
++'<div style="display:flex;justify-content:space-between;padding:15px 14px;background:#f5b301;color:#111;font-size:13px;font-weight:600"><span>Zakat Due (2.5%)</span><span id="zkDue">0.00 PHP</span></div>'
++'<div style="padding:14px;color:#fff;font-size:13px">'
++'<div style="display:flex;justify-content:space-between;align-items:center"><span>Nisab (85g Gold)</span><span id="zkNisabVal" style="color:#f5b301;font-weight:600"></span></div>'
++'<div style="font-size:12px;opacity:.8;margin:8px 0 6px">Gold price per gram (PHP)</div>'
++'<input id="zkGoldPrice" type="number" inputmode="decimal" value="7500" style="width:100%;box-sizing:border-box;padding:11px;border:0;border-radius:10px;font-size:13px">'
++'<div id="zkNote" style="font-size:12px;margin-top:10px;line-height:1.5;color:#facc15"></div>'
++'<button id="zkReset" style="width:100%;padding:12px;border:0;border-radius:10px;background:#0b3d36;color:#fff;font-size:13px;font-weight:600;margin-top:12px">↻ Reset</button>'
++'</div>';
+document.body.appendChild(page);
+function money(n){
+ return n.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})+' PHP';
+}
+function calc(){
+ var total=0;
+ page.querySelectorAll('.zkInput').forEach(function(inp,i){
+  var v=parseFloat(inp.value)||0;total+=v;
+  page.querySelectorAll('.zkVal')[i].textContent=money(v);
+ });
+ var nisab=(parseFloat(document.getElementById('zkGoldPrice').value)||0)*85;
+ document.getElementById('zkTotal').textContent=money(total);
+ document.getElementById('zkNisabVal').textContent=money(nisab);
+ var due=total>=nisab&&nisab>0?total*0.025:0;
+ document.getElementById('zkDue').textContent=money(due);
+ document.getElementById('zkNote').textContent=
+  total===0?'Tap category, enter amount. Zakat 2.5% pag umabot Nisab at lumipas 1 lunar year.':
+  due>0?'✓ Umabot sa Nisab. Zakat due mo 2.5% ng total assets.':
+  'Hindi pa umabot sa Nisab, wala pang Zakat due.';
+}
+page.querySelectorAll('.zkRow').forEach(function(row){
+ row.onclick=function(e){
+  if(e.target.classList.contains('zkInfo')){
+   alert(e.target.dataset.info);return;
+  }
+  var box=row.nextElementSibling;
+  box.style.display=box.style.display==='none'?'block':'none';
+  if(box.style.display==='block')box.querySelector('input').focus();
+ };
+});
+page.querySelectorAll('.zkInput').forEach(function(inp){inp.oninput=calc});
+document.getElementById('zkGoldPrice').oninput=calc;
+document.getElementById('zkReset').onclick=function(){
+ page.querySelectorAll('.zkInput').forEach(function(i){i.value=''});calc();
+};
+document.getElementById('zkBack').onclick=function(){
+ page.style.display='none';
+ var home=document.getElementById('homePage');
+ if(home)home.style.display='block';
+ window.scrollTo(0,0);
+};
+function openZakat(){
+ document.querySelectorAll('section').forEach(function(s){s.style.display='none'});
+ page.style.display='block';calc();window.scrollTo(0,0);
+}
+document.querySelectorAll('body *').forEach(function(el){
+ if(el.children.length<=2&&el.textContent.trim()==='Zakat'){
+  var target=el.closest('button,div,a')||el;
+  target.removeAttribute('onclick');
+  target.onclick=function(e){e.preventDefault();openZakat()};
+ }
+});
+calc();
+})();
+</script><script>
+(function(){
+function addCard(){
+ if(document.getElementById('zakatCard'))return;
+ var qibla=null;
+ document.querySelectorAll('body *').forEach(function(el){
+  if(el.children.length===0&&el.textContent.trim()==='Qibla')qibla=el;
+ });
+ if(!qibla)return;
+ var card=qibla;
+ while(card.parentElement&&card.parentElement.children.length<4){
+  card=card.parentElement;
+ }
+ var clone=card.cloneNode(true);
+ clone.id='zakatCard';
+ clone.removeAttribute('onclick');
+ clone.querySelectorAll('*').forEach(function(el){
+  el.removeAttribute('onclick');
+  if(el.children.length===0&&el.textContent.trim()==='Qibla')
+   el.textContent='Zakat';
+ });
+ var icon=clone.querySelector('div,span');
+ if(icon&&icon.children.length===0)icon.textContent='🪙';
+ clone.style.cursor='pointer';
+ clone.onclick=function(e){
+  e.preventDefault();e.stopPropagation();
+  var page=document.getElementById('zakatPage2');
+  if(!page){alert('Zakat page not loaded');return}
+  document.querySelectorAll('section').forEach(function(s){s.style.display='none'});
+  page.style.display='block';
+  window.scrollTo(0,0);
+ };
+ card.parentElement.appendChild(clone);
+}
+addCard();
+setInterval(addCard,1000);
+})();
+</script><script>
+(function(){
+function addCard(){
+ if(document.getElementById('zakatCard'))return;
+ var leaf=null;
+ document.querySelectorAll('body *').forEach(function(el){
+  if(el.children.length===0&&el.textContent.trim()==='Qibla')leaf=el;
+ });
+ if(!leaf)return;
+ var grid=null,card=null,node=leaf;
+ while(node.parentElement){
+  node=node.parentElement;
+  if(node.children.length>=6){grid=node;break}
+ }
+ if(!grid)return;
+ for(var i=0;i<grid.children.length;i++){
+  if(grid.children[i].contains(leaf)){card=grid.children[i];break}
+ }
+ if(!card)return;
+ var clone=card.cloneNode(true);
+ clone.id='zakatCard';
+ clone.removeAttribute('onclick');
+ clone.querySelectorAll('*').forEach(function(el){
+  el.removeAttribute('onclick');
+  if(el.children.length===0&&el.textContent.trim()==='Qibla')
+   el.textContent='Zakat';
+ });
+ clone.onclick=function(e){
+  e.preventDefault();e.stopPropagation();
+  var page=document.getElementById('zakatPage2');
+  if(!page){alert('Zakat page wala pa');return}
+  document.querySelectorAll('section').forEach(function(s){s.style.display='none'});
+  page.style.display='block';window.scrollTo(0,0);
+ };
+ grid.appendChild(clone);
+}
+addCard();
+setInterval(addCard,800);
+})();
+</script><script>
+(function(){
+function addBtn(){
+ if(document.getElementById('zakatBtn'))return;
+ var b=document.createElement('button');
+ b.id='zakatBtn';
+ b.textContent='🪙 Zakat';
+ b.style.cssText='position:fixed;right:14px;bottom:96px;z-index:9998;background:#16a34a;color:#fff;border:0;border-radius:24px;padding:12px 18px;font-size:13px;font-weight:600;font-family:Inter,Arial,sans-serif;box-shadow:0 4px 14px #0008';
+ b.onclick=function(){
+  var page=document.getElementById('zakatPage2');
+  if(!page){alert('Zakat Calculator page hindi pa naka-save');return}
+  document.querySelectorAll('section').forEach(function(s){s.style.display='none'});
+  page.style.display='block';window.scrollTo(0,0);
+ };
+ document.body.appendChild(b);
+}
+addBtn();
+setInterval(addBtn,800);
+})();
+</script><script>
+(function(){
+function addCard(){
+ var btn=document.getElementById('zakatBtn');
+ if(btn)btn.remove();
+ if(document.getElementById('zakatCard'))return;
+ var qibla=null;
+ document.querySelectorAll('body *').forEach(function(el){
+  if(el.children.length===0&&el.textContent.trim()==='Qibla')qibla=el;
+ });
+ if(!qibla)return;
+ var grid=null,node=qibla;
+ while(node.parentElement){
+  node=node.parentElement;
+  if(node.children.length>=8){grid=node;break}
+ }
+ if(!grid)return;
+ var card=document.createElement('div');
+ card.id='zakatCard';
+ card.style.cssText='background:#0a4a3f;border-radius:16px;padding:14px 4px;text-align:center;cursor:pointer;color:#fff;font-family:Inter,Arial,sans-serif';
+ card.innerHTML='<div style="font-size:24px;line-height:1.2">🪙</div>'
+ +'<div style="font-size:12px;margin-top:6px">Zakat</div>';
+ card.onclick=function(e){
+  e.preventDefault();e.stopPropagation();
+  var page=document.getElementById('zakatPage2');
+  if(!page){alert('Zakat Calculator page hindi pa naka-save');return}
+  document.querySelectorAll('section').forEach(function(s){s.style.display='none'});
+  page.style.display='block';window.scrollTo(0,0);
+ };
+ grid.appendChild(card);
+}
+addCard();
+setInterval(addCard,800);
+})();
+</script><script>
+(function(){
+function addCard(){
+ var btn=document.getElementById('zakatBtn');
+ if(btn)btn.remove();
+ if(document.getElementById('zakatCard'))return;
+ var qibla=null;
+ document.querySelectorAll('body *').forEach(function(el){
+  if(el.children.length===0&&el.textContent.trim()==='Qibla')qibla=el;
+ });
+ if(!qibla)return;
+ var row=null,node=qibla;
+ while(node.parentElement){
+  node=node.parentElement;
+  if(node.children.length===4&&node.textContent.indexOf('Tracker')>-1){
+   row=node;break;
+  }
+ }
+ if(!row)return;
+ row.style.flexWrap='wrap';
+ var card=document.createElement('div');
+ card.id='zakatCard';
+ card.style.cssText='background:#0a4a3f;border-radius:16px;padding:14px 4px;text-align:center;cursor:pointer;color:#fff;font-family:Inter,Arial,sans-serif;width:23%;box-sizing:border-box;margin-top:10px';
+ card.innerHTML='<div style="font-size:24px;line-height:1.2">🪙</div>'
+ +'<div style="font-size:12px;margin-top:6px">Zakat</div>';
+ card.onclick=function(e){
+  e.preventDefault();e.stopPropagation();
+  var page=document.getElementById('zakatPage2');
+  if(!page){alert('Zakat Calculator page hindi pa naka-save');return}
+  document.querySelectorAll('section').forEach(function(s){s.style.display='none'});
+  page.style.display='block';window.scrollTo(0,0);
+ };
+ row.appendChild(card);
+}
+addCard();
+setInterval(addCard,800);
+})();
+</script><script>
+(function(){
+function addCard(){
+ var btn=document.getElementById('zakatBtn');
+ if(btn)btn.remove();
+ var old=document.getElementById('zakatRow');
+ if(old)old.remove();
+ var qibla=null;
+ document.querySelectorAll('body *').forEach(function(el){
+  if(el.children.length===0&&el.textContent.trim()==='Qibla')qibla=el;
+ });
+ if(!qibla)return;
+ var node=qibla,row=null;
+ while(node.parentElement){
+  node=node.parentElement;
+  if(node.children.length===2&&node.textContent.indexOf('Tracker')>-1){
+   row=node;break;
+  }
+ }
+ if(!row)return;
+ var newRow=row.cloneNode(true);
+ newRow.id='zakatRow';
+ while(newRow.children.length>1)newRow.removeChild(newRow.lastElementChild);
+ var card=newRow.children[0];
+ card.removeAttribute('onclick');
+ card.querySelectorAll('*').forEach(function(el){
+  el.removeAttribute('onclick');
+  if(el.children.length===0&&el.textContent.trim()==='Tracker')
+   el.textContent='Zakat';
+ });
+ var svg=card.querySelector('svg');
+ if(svg&&svg.parentElement)
+  svg.parentElement.innerHTML='<span style="font-size:26px">🪙</span>';
+ card.onclick=function(e){
+  e.preventDefault();e.stopPropagation();
+  var page=document.getElementById('zakatPage2');
+  if(!page){alert('Zakat Calculator page hindi pa naka-save');return}
+  document.querySelectorAll('section').forEach(function(s){s.style.display='none'});
+  page.style.display='block';window.scrollTo(0,0);
+ };
+ row.parentElement.insertBefore(newRow,row.nextSibling);
+}
+addCard();
+setTimeout(addCard,1000);
+})();
+</script><script>
+(function(){
+function replaceShahada(){
+ var leaf=null;
+ document.querySelectorAll('body *').forEach(function(el){
+  if(el.children.length===0&&el.textContent.trim()==='Shahada')leaf=el;
+ });
+ if(!leaf)return;
+ leaf.textContent='Zakat Calculator';
+ leaf.style.setProperty('font-size','15px','important');
+ var card=leaf;
+ while(card.parentElement&&!card.getAttribute('onclick')){
+  card=card.parentElement;
+  if(card.tagName==='BODY')break;
+ }
+ if(!card.getAttribute('onclick'))card=leaf.parentElement.parentElement;
+ card.removeAttribute('onclick');
+ card.querySelectorAll('*').forEach(function(el){
+  el.removeAttribute('onclick');
+  if(el.children.length===0&&el.textContent.indexOf('Declaration')>-1)
+   el.textContent='Calculate your Zakat';
+ });
+ var svg=card.querySelector('svg');
+ if(svg&&svg.parentElement)
+  svg.parentElement.innerHTML='<span style="font-size:26px">🪙</span>';
+ card.onclick=function(e){
+  e.preventDefault();e.stopPropagation();
+  var page=document.getElementById('zakatPage2');
+  if(!page){alert('Zakat Calculator page hindi pa naka-save');return}
+  document.querySelectorAll('section').forEach(function(s){s.style.display='none'});
+  page.style.display='block';window.scrollTo(0,0);
+ };
+}
+replaceShahada();
+setInterval(replaceShahada,1000);
+})();
+</script><script>
+(function(){
+if(!document.getElementById('zakatPage2')){
+var cats=['Money','Gold','Silver','Investments','Properties','Business','Others','Agriculture','Cattle'];
+var page=document.createElement('section');
+page.id='zakatPage2';
+page.style.cssText='display:none;background:#063f35;min-height:100vh;font-family:Inter,Arial,sans-serif';
+page.innerHTML='<div class="head"><button id="zkBack">←</button> Zakat Calculator</div>'
++cats.map(function(c){
+ return '<div style="border-bottom:1px solid #ffffff22;padding:12px 14px;color:#fff;font-size:13px">'
+ +'<div style="display:flex;justify-content:space-between"><span>'+c+'</span><span class="zkVal" style="color:#22c55e">0.00 PHP</span></div>'
+ +'<input class="zkInput" type="number" inputmode="decimal" placeholder="Enter amount PHP" style="width:100%;box-sizing:border-box;padding:10px;border:0;border-radius:10px;margin-top:8px;font-size:13px"></div>';
+}).join('')
++'<div style="display:flex;justify-content:space-between;padding:15px 14px;background:#16a34a;font-size:13px;font-weight:600"><span>Total Assets</span><span id="zkTotal">0.00 PHP</span></div>'
++'<div style="display:flex;justify-content:space-between;padding:15px 14px;background:#f5b301;font-size:13px;font-weight:600"><span>Zakat Due (2.5%)</span><span id="zkDue">0.00 PHP</span></div>'
++'<div style="padding:14px;color:#fff;font-size:13px">Nisab (85g Gold): <span id="zkNisab" style="color:#f5b301;font-weight:600"></span>'
++'<div style="font-size:12px;opacity:.8;margin:10px 0 6px">Gold price per gram (PHP)</div>'
++'<input id="zkGold" type="number" value="7500" style="width:100%;box-sizing:border-box;padding:10px;border:0;border-radius:10px;font-size:13px">'
++'<div id="zkNote" style="font-size:12px;color:#facc15;margin-top:10px;line-height:1.5"></div></div>';
+document.body.appendChild(page);
+function money(n){return n.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})+' PHP'}
+function calc(){
+ var total=0;
+ page.querySelectorAll('.zkInput').forEach(function(inp,i){
+  var v=parseFloat(inp.value)||0;total+=v;
+  page.querySelectorAll('.zkVal')[i].textContent=money(v);
+ });
+ var nisab=(parseFloat(document.getElementById('zkGold').value)||0)*85;
+ document.getElementById('zkTotal').textContent=money(total);
+ document.getElementById('zkNisab').textContent=money(nisab);
+ var due=total>=nisab&&nisab>0?total*0.025:0;
+ document.getElementById('zkDue').textContent=money(due);
+ document.getElementById('zkNote').textContent=due>0?'✓ Umabot sa Nisab, Zakat due 2.5%.':'Hindi pa umabot sa Nisab, wala pang Zakat due.';
+}
+page.querySelectorAll('.zkInput').forEach(function(i){i.oninput=calc});
+document.getElementById('zkGold').oninput=calc;
+document.getElementById('zkBack').onclick=function(){
+ page.style.display='none';
+ var home=document.getElementById('homePage');
+ if(home)home.style.display='block';
+ window.scrollTo(0,0);
+};
+calc();
+}
+function addBtn(){
+ if(document.getElementById('zakatFloat'))return;
+ var b=document.createElement('button');
+ b.id='zakatFloat';
+ b.textContent='🪙 Zakat Calculator';
+ b.style.cssText='position:fixed;right:14px;bottom:96px;z-index:9998;background:#16a34a;color:#fff;border:0;border-radius:24px;padding:12px 16px;font-size:13px;font-weight:600;font-family:Inter,Arial,sans-serif;box-shadow:0 4px 14px #0008';
+ b.onclick=function(){
+  document.querySelectorAll('section').forEach(function(s){s.style.display='none'});
+  document.getElementById('zakatPage2').style.display='block';
+  window.scrollTo(0,0);
+ };
+ document.body.appendChild(b);
+}
+addBtn();
+setInterval(addBtn,800);
+})();
+</script><script>
+(function(){
+function control(){
+ var btn=document.getElementById('zakatFloat');
+ if(!btn)return;
+ var features=null;
+ document.querySelectorAll('body *').forEach(function(el){
+  if(el.children.length===0&&el.textContent.trim()==='Features')
+   features=el;
+ });
+ var page=document.getElementById('zakatPage2');
+ if(page&&page.style.display==='block'){btn.style.display='none';return}
+ if(!features){btn.style.display='none';return}
+ var r=features.getBoundingClientRect();
+ var inFeatures=r.top<window.innerHeight&&r.bottom>-600;
+ btn.style.display=inFeatures?'block':'none';
+}
+control();
+setInterval(control,400);
+window.addEventListener('scroll',control);
+})();
+</script><script>
+(function(){
+function swap(){
+ var btn=document.getElementById('zakatFloat');
+ if(btn)btn.remove();
+ if(document.getElementById('zakatCard'))return;
+ var leaf=null;
+ document.querySelectorAll('body *').forEach(function(el){
+  if(el.children.length===0&&el.textContent.trim()==='Shahada')leaf=el;
+ });
+ if(!leaf)return;
+ var card=leaf;
+ while(card.parentElement&&card.parentElement.children.length!==2){
+  card=card.parentElement;
+ }
+ if(!card.parentElement)return;
+ var newCard=document.createElement('div');
+ newCard.id='zakatCard';
+ newCard.className=card.className;
+ newCard.style.cssText=card.style.cssText;
+ newCard.style.cursor='pointer';
+ newCard.innerHTML='<div style="font-size:26px;text-align:center">🪙</div>'
+ +'<div style="font-size:15px;font-weight:600;text-align:center;margin-top:8px;color:#fff;font-family:Poppins,Arial,sans-serif">Zakat Calculator</div>'
+ +'<div style="font-size:12px;text-align:center;opacity:.75;color:#fff;font-family:Inter,Arial,sans-serif;margin-top:4px">Calculate your Zakat</div>';
+ newCard.onclick=function(e){
+  e.preventDefault();e.stopPropagation();
+  var page=document.getElementById('zakatPage2');
+  if(!page){alert('Zakat page hindi pa naka-save');return}
+  document.querySelectorAll('section').forEach(function(s){s.style.display='none'});
+  page.style.display='block';window.scrollTo(0,0);
+ };
+ card.parentElement.replaceChild(newCard,card);
+}
+swap();
+setInterval(swap,800);
+})();
+</script><script>
+(function(){
+function addForYou(){
+ var btn=document.getElementById('zakatFloat');
+ if(btn)btn.remove();
+ if(document.getElementById('zakatForYou'))return;
+ var dua=null;
+ document.querySelectorAll('body *').forEach(function(el){
+  if(el.children.length===0&&el.textContent.trim()==='Dua')dua=el;
+ });
+ if(!dua)return;
+ var row=null,node=dua;
+ while(node.parentElement){
+  node=node.parentElement;
+  if(node.children.length>=3&&node.textContent.indexOf('Tasbih')>-1){
+   row=node;break;
+  }
+ }
+ if(!row)return;
+ var card=null;
+ for(var i=0;i<row.children.length;i++){
+  if(row.children[i].contains(dua)){card=row.children[i];break}
+ }
+ if(!card)return;
+ var clone=card.cloneNode(true);
+ clone.id='zakatForYou';
+ clone.removeAttribute('onclick');
+ clone.querySelectorAll('*').forEach(function(el){
+  el.removeAttribute('onclick');
+  if(el.children.length===0&&el.textContent.trim()==='Dua')
+   el.textContent='Zakat';
+  if(el.children.length===0&&el.textContent.indexOf('Daily')>-1)
+   el.textContent='Calculator';
+ });
+ var svg=clone.querySelector('svg');
+ if(svg&&svg.parentElement)
+  svg.parentElement.innerHTML='<span style="font-size:26px">🪙</span>';
+ clone.onclick=function(e){
+  e.preventDefault();e.stopPropagation();
+  var page=document.getElementById('zakatPage2');
+  if(!page){alert('Zakat page hindi pa naka-save');return}
+  document.querySelectorAll('section').forEach(function(s){s.style.display='none'});
+  page.style.display='block';window.scrollTo(0,0);
+ };
+ row.appendChild(clone);
+}
+addForYou();
+setInterval(addForYou,800);
+})();
+</script><button onclick="openPage('zakatPage2')" style="position:fixed;right:14px;bottom:96px;width:48px;height:48px;border-radius:50%;border:0;background:#16a34a;font-size:22px;z-index:9998;box-shadow:0 4px 12px #0008">🪙</button><button onclick="openPage('zakatPage2')" style="position:fixed;right:14px;bottom:96px;width:64px;height:64px;border-radius:50%;border:0;background:#16a34a;color:#fff;z-index:9998;box-shadow:0 4px 12px #0008;font-family:Poppins,Arial,sans-serif;line-height:1.1"><span style="font-size:20px">🪙</span><br><span style="font-size:8px;font-weight:600">Zakat<br>Calculator</span></button><div id="nowPrayerCard" style="background:#0b3d3a;color:#fff;border-radius:18px;padding:18px;margin:14px;font-family:Poppins,Arial,sans-serif">
+<div style="display:flex;justify-content:space-between">
+<div><span style="background:#ffffff22;padding:4px 10px;border-radius:8px;font-size:13px">● Now</span>
+<b id="npName" style="font-size:20px;margin-left:8px">Loading</b> ☀️</div>
+<div style="text-align:right"><div style="font-size:18px">Pasay City</div>
+<div id="npHijri" style="opacity:.75"></div></div></div>
+<div id="npTime" style="font-size:52px;font-weight:700;margin-top:10px">--:--</div>
+<div id="npCount" style="opacity:.8;font-size:17px"></div></div>
+<script>
+fetch('https://api.aladhan.com/v1/timingsByCity?city=Pasay&country=Philippines&method=3')
+.then(r=>r.json()).then(d=>{
+ var t=d.data.timings,h=d.data.date.hijri;
+ document.getElementById('npHijri').textContent=h.day+' '+h.month.en;
+ var names=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
+ function mins(s){var p=s.split(':');return (+p[0])*60+(+p[1])}
+ function fmt(s){var p=s.split(':'),H=+p[0],ap=H>=12?'pm':'am';H=H%12||12;return H+':'+p[1]+' '+ap}
+ setInterval(function(){
+  var now=new Date(),cur=now.getHours()*60+now.getMinutes(),idx=4,next=0;
+  for(var i=0;i<5;i++){if(cur>=mins(t[names[i]]))idx=i}
+  next=(idx+1)%5;
+  var fri=now.getDay()===5;
+  document.getElementById('npName').textContent=(fri&&names[idx]==='Dhuhr')?"Jumu'ah":names[idx];
+  document.getElementById('npTime').textContent=fmt(t[names[idx]]);
+  var target=new Date(now);var p=t[names[next]].split(':');
+  target.setHours(+p[0],+p[1],0,0);
+  if(target<=now)target.setDate(target.getDate()+1);
+  var diff=Math.floor((target-now)/1000);
+  var hh=Math.floor(diff/3600),mm=Math.floor(diff%3600/60),ss=diff%60;
+  document.getElementById('npCount').textContent=(hh?hh+'h ':'')+mm+'m '+ss+'s to '+names[next];
+ },1000);
+});
+</script><script>
+setTimeout(function(){
+  var card=document.getElementById('nowPrayerCard');
+  if(!card) return;
+
+  var list=[].slice.call(document.querySelectorAll('div,section,article'));
+  var old=list.filter(function(el){
+    var t=el.textContent||'';
+    return t.indexOf('Next:')>-1 &&
+           t.indexOf('Pasay City')>-1 &&
+           t.indexOf('Fajr')===-1 &&
+           el.offsetHeight>70 &&
+           el.offsetHeight<260 &&
+           el.offsetWidth>280;
+  }).sort(function(a,b){
+    return a.textContent.length-b.textContent.length;
+  })[0];
+
+  if(old){
+    card.style.margin='14px';
+    old.replaceWith(card);
+  }
+},800);
+</script><script>
+var lipat=setInterval(function(){
+ var card=document.getElementById('nowPrayerCard');
+ if(!card)return;
+ var old=[].slice.call(document.querySelectorAll('div'))
+ .filter(function(el){
+  var t=el.textContent||'';
+  return t.includes('Next:')&&t.includes('Pasay City')
+   &&!t.includes('Fajr')&&el.offsetHeight>70
+   &&el.offsetHeight<260&&el.offsetWidth>280;
+ })
+ .sort(function(a,b){return a.textContent.length-b.textContent.length})[0];
+ if(old){
+  old.replaceWith(card);
+  clearInterval(lipat);
+ }
+},500);
+</script><script>
+setInterval(function(){
+ var c=document.getElementById('nowPrayerCard');
+ if(!c)return;
+ c.style.setProperty('font-family','inherit','important');
+ c.style.setProperty('padding','14px 16px','important');
+ c.querySelectorAll('*').forEach(function(el){
+  el.style.setProperty('font-size','15px','important');
+ });
+ var t=document.getElementById('npTime');
+ if(t){
+  t.style.setProperty('font-size','30px','important');
+  t.style.setProperty('margin-top','8px','important');
+ }
+ var n=document.getElementById('npName');
+ if(n)n.style.setProperty('font-size','17px','important');
+},500);
+</script><script>
+var logoTimer=setInterval(function(){
+ var title=[].slice.call(document.querySelectorAll('body *'))
+ .find(function(el){
+  return el.children.length===0&&
+  el.textContent.trim()==='MUSLIM PRAYER PRO';
+ });
+ if(!title||!title.previousElementSibling)return;
+ var box=title.previousElementSibling;
+ if(box.dataset.newLogo)return;
+ box.dataset.newLogo='1';
+ box.innerHTML=
+ '<svg viewBox="0 0 200 240" width="150" height="180">'+
+ '<rect x="5" y="5" width="190" height="230" rx="8" fill="#006b4f"/>'+
+ '<rect x="15" y="15" width="170" height="210" fill="none" stroke="white" stroke-width="3"/>'+
+ '<path d="M112 42a20 20 0 1 0 14 34 24 24 0 1 1-14-34z" fill="white"/>'+
+ '<path d="M45 128a55 48 0 0 1 110 0z" fill="white"/>'+
+ '<path d="M35 140h130v18h-12v48h-32v-28a21 21 0 0 0-42 0v28H47v-48H35z" fill="white"/>'+
+ '</svg>';
+ box.style.background='transparent';
+ box.style.boxShadow='none';
+ clearInterval(logoTimer);
+},500);
+</script>
