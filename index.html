@@ -784,8 +784,8 @@ function setLang(code,name){document.body.dir=code=='ar'?'rtl':'ltr';
  function done(){localStorage.setItem('tr_'+code,JSON.stringify(cache));
   nodes.forEach(function(n){var t=n._o.trim();if(cache[t])n.nodeValue=n._o.replace(t,cache[t])});
   el('curLang').innerText=name;alert('Translated to '+name)}
- (function next(){if(i>=chunks.length)return done();var chunk=chunks[i++];
-  fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(chunk.join(' |~| '))+'&langpair=en|'+langMap[code])
+ (function next(){if(i>=chunks.length)return done();var chunk=chunks[i++]; 
+  fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(chunk.join(' |~| '))+'&langpair=en|'+langMap[code]||code) 
   .then(function(r){return r.json()}).then(function(d){
    var parts=((d.responseData||{}).translatedText||'').split(/\s*\|\s*~\s*\|\s*/);
    chunk.forEach(function(t,j){cache[t]=parts[j]||t});
