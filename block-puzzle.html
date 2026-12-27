@@ -2,36 +2,26 @@
 <html><head><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Block Puzzle</title>
 <style>
-body{margin:0;background:#0f5132;color:#fff;font-family:Arial;text-align:center}
-h2{margin:10px}canvas{background:#111;border:3px solid #fff;border-radius:10px}
-button{font-size:24px;padding:12px 18px;margin:5px;border:0;border-radius:12px;background:#ffc107}
-#score{font-size:20px;font-weight:bold}
+body{margin:0;background:linear-gradient(#062b1a,#0f5132);color:#fff;font-family:Arial;text-align:center}
+h2{margin:6px;font-size:26px}
+.box{display:inline-block;background:#0008;padding:6px 10px;margin:3px;border-radius:10px;font-weight:bold}
+canvas{background:#111;border:3px solid #ffc107;border-radius:12px;vertical-align:top}
+button{font-size:22px;padding:10px 14px;margin:4px;border:0;border-radius:14px;background:#ffc107;font-weight:bold}
+.small{font-size:16px;background:#fff}
 </style></head><body>
-<h2>🧩 Block Puzzle</h2>
-<div id="score">Score: 0</div>
-<canvas id="c" width="250" height="500"></canvas><br>
-<button onclick="move(-1)">⬅️</button>
-<button onclick="rotate()">🔄</button>
-<button onclick="move(1)">➡️</button><br>
-<button onclick="drop()">⬇️ Bagsak</button>
-<button onclick="location.reload()">↻ Ulit</button>
+<h2>🧩 BLOCK PUZZLE</h2>
+<div><span class="box">Score<br><span id="score">0</span></span>
+<span class="box">Best<br><span id="best">0</span></span>
+<span class="box">Level<br><span id="level">1</span></span>
+<span class="box">Next<br><canvas id="n" width="60" height="40" style="border:0;background:transparent"></canvas></span></div>
+<canvas id="c" width="200" height="400"></canvas><br>
+<button onclick="move(-1)">⬅️</button><button onclick="rotate()">🔄</button><button onclick="move(1)">➡️</button><button onclick="down()">⬇️</button><br>
+<button onclick="drop()">💥 BAGSAK</button>
+<button class="small" onclick="pause()">⏸ Pause</button>
+<button class="small" onclick="location.reload()">↻ Ulit</button>
 <script>
-const cv=document.getElementById('c'),x=cv.getContext('2d'),W=10,H=20,S=25;
-let grid=Array.from({length:H},()=>Array(W).fill(0)),score=0;
-const shapes=[[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]],[[0,1,1],[1,1,0]],[[1,1,0],[0,1,1]]];
-const colors=['#00e5ff','#ffeb3b','#ba68c8','#ff9800','#42a5f5','#66bb6a','#ef5350'];
-let p;
-function newP(){let i=Math.floor(Math.random()*shapes.length);p={s:shapes[i],c:colors[i],x:3,y:0};if(hit()){alert('Game Over! Score: '+score);location.reload()}}
-function hit(dx=0,dy=0,s=p.s){return s.some((r,j)=>r.some((v,i)=>v&&(p.x+i+dx<0||p.x+i+dx>=W||p.y+j+dy>=H||grid[p.y+j+dy]?.[p.x+i+dx])))}
-function draw(){x.fillStyle='#111';x.fillRect(0,0,250,500);
-grid.forEach((r,j)=>r.forEach((v,i)=>{if(v){x.fillStyle=v;x.fillRect(i*S,j*S,S-1,S-1)}}));
-p.s.forEach((r,j)=>r.forEach((v,i)=>{if(v){x.fillStyle=p.c;x.fillRect((p.x+i)*S,(p.y+j)*S,S-1,S-1)}}))}
-function lock(){p.s.forEach((r,j)=>r.forEach((v,i)=>{if(v)grid[p.y+j][p.x+i]=p.c}));
-grid=grid.filter(r=>r.some(v=>!v));while(grid.length<H)grid.unshift(Array(W).fill(0));
-score+=10;document.getElementById('score').innerText='Score: '+score;newP()}
-function step(){if(!hit(0,1))p.y++;else lock();draw()}
-function move(d){if(!hit(d,0))p.x+=d;draw()}
-function rotate(){let s=p.s[0].map((_,i)=>p.s.map(r=>r[i]).reverse());if(!hit(0,0,s))p.s=s;draw()}
-function drop(){while(!hit(0,1))p.y++;lock();draw()}
-newP();draw();setInterval(step,600);
-</script></body></html>
+const cv=document.getElementById('c'),x=cv.getContext('2d'),nx=document.getElementById('n').getContext('2d');
+const W=10,H=20,S=20;let grid=Array.from({length:H},()=>Array(W).fill(0));
+let score=0,lines=0,level=1,paused=false,speed=600,timer;
+let best=+localStorage.getItem('bpBest')||0;document.getElementById('best').innerText=best;
+const shapes=[[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]],[[0,1,1],[1,1
