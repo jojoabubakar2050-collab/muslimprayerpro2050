@@ -668,7 +668,7 @@ function loadEd(){if(qEd)return;qEd=true;
   .map(function(e){return '<option value="'+e.identifier+'" '+(e.language=='en'?'selected':'')+'>'+esc(langName(e.language))+'</option>'}).join('')});
  fetch('https://api.alquran.cloud/v1/edition?format=audio&language=ar&type=versebyverse').then(function(r){return r.json()}).then(function(d){
   el('qReciter').innerHTML=d.data.map(function(e){return '<option value="'+e.identifier+'">'+esc(e.englishName)+'</option>'}).join('')});}
-function qURL(n){return 'https://cdn.islamic.network/quran/audio/128/'+el('qReciter').value+'/'+n+'.mp3'}
+function qURL(n){return 'https://cdn.islamic.network/quran/audio/64/'+el('qReciter').value+'/'+n+'.mp3'}
 function loadSurahList(){el('quranBody').dataset.surah='';el('quranBody').innerHTML='<div class="card">Loading 114 Surah</div>';
  fetch('https://api.alquran.cloud/v1/surah').then(function(r){return r.json()}).then(function(d){
   el('quranBody').innerHTML=d.data.map(function(s){return '<div class="card" style="margin:0 0 12px" onclick="openSurah('+s.number+')"><span class="ar" style="float:right;font-size:26px;color:#e8c766">'+esc(s.name)+'</span><b>'+s.number+'. '+esc(s.englishName)+'</b><div class="muted">'+esc(s.englishNameTranslation)+' · '+s.numberOfAyahs+' Ayahs</div></div>'}).join('')})}
