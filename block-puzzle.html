@@ -1,18 +1,20 @@
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Block Puzzle</title>
 <style>body{margin:0;background:#062b1a;color:#fff;font-family:Arial;text-align:center}h2{margin:6px}.b{display:inline-block;background:#0008;padding:6px;margin:3px;border-radius:10px;font-weight:bold}canvas{background:#111;border:3px solid #ffc107;border-radius:12px}button{font-size:22px;padding:10px 14px;margin:4px;border:0;border-radius:14px;background:#ffc107;font-weight:bold}</style></head><body>
 <h2>🧩 BLOCK PUZZLE</h2>
-<div><span class="b">Score <span id="s">0</span></span><span class="b">Best <span id="best">0</span></span><span class="b">Level <span id="lv">1</span></span><span class="b">Next <canvas id="n" width="56" height="28" style="border:0"></canvas></span></div>
-<canvas id="c" width="200" height="400"></canvas><br>
+<div><span class="b">Score <span id="score1">0</span></span><span class="b">Best <span id="best1">0</span></span><span class="b">Level <span id="level1">1</span></span><span class="b">Next <canvas id="next1" width="56" height="28" style="border:0"></canvas></span></div>
+<canvas id="board1" width="200" height="400"></canvas><br>
 <button onclick="mv(-1)">⬅️</button><button onclick="rot()">🔄</button><button onclick="mv(1)">➡️</button><button onclick="dn()">⬇️</button><br>
 <button onclick="drop()">💥 BAGSAK</button><button onclick="paused=!paused">⏸</button><button onclick="location.reload()">↻</button>
 <script>
-let x=c.getContext('2d'),nx=n.getContext('2d'),W=10,H=20,S=20,g=Array.from({length:H},()=>Array(W).fill(0)),sc=0,ln=0,lvv=1,paused=0,tm,sp=600;
-let bst=+localStorage.bp||0;best.innerText=bst;
+let cv=document.getElementById('board1'),x=cv.getContext('2d'),nx=document.getElementById('next1').getContext('2d');
+let W=10,H=20,S=20,g=Array.from({length:H},()=>Array(W).fill(0)),sc=0,ln=0,lvv=1,paused=0,tm,sp=600,bst=0;
+try{bst=+localStorage.getItem('bp')||0}catch(e){}
+document.getElementById('best1').innerText=bst;
 let sh=[[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]],[[0,1,1],[1,1,0]],[[1,1,0],[0,1,1]]],cl=['cyan','yellow','violet','orange','blue','lime','red'];
 let mk=()=>{let i=Math.random()*7|0;return{s:sh[i],c:cl[i],x:3,y:0}},p=mk(),q=mk();
 let hit=(dx=0,dy=0,s=p.s)=>s.some((r,j)=>r.some((v,i)=>v&&(p.x+i+dx<0||p.x+i+dx>=W||p.y+j+dy>=H||g[p.y+j+dy]?.[p.x+i+dx])));
 function dr(){x.fillStyle='#111';x.fillRect(0,0,200,400);g.forEach((r,j)=>r.forEach((v,i)=>{if(v){x.fillStyle=v;x.fillRect(i*S+1,j*S+1,18,18)}}));p.s.forEach((r,j)=>r.forEach((v,i)=>{if(v){x.fillStyle=p.c;x.fillRect((p.x+i)*S+1,(p.y+j)*S+1,18,18)}}));nx.clearRect(0,0,56,28);q.s.forEach((r,j)=>r.forEach((v,i)=>{if(v){nx.fillStyle=q.c;nx.fillRect(i*14,j*14,13,13)}}))}
-function lock(){p.s.forEach((r,j)=>r.forEach((v,i)=>v&&(g[p.y+j][p.x+i]=p.c)));let o=g.length;g=g.filter(r=>r.some(v=>!v));let k=o-g.length;while(g.length<H)g.unshift(Array(W).fill(0));ln+=k;sc+=10+[0,100,300,500,800][k];lvv=ln/5|0;lvv++;sp=Math.max(150,600-lvv*60);clearInterval(tm);tm=setInterval(st,sp);if(sc>bst){bst=sc;localStorage.bp=bst}s.innerText=sc;best.innerText=bst;lv.innerText=lvv;p=q;q=mk();if(hit()){alert('Game Over! '+sc);location.reload()}}
+function lock(){p.s.forEach((r,j)=>r.forEach((v,i)=>v&&(g[p.y+j][p.x+i]=p.c)));let o=g.length;g=g.filter(r=>r.some(v=>!v));let k=o-g.length;while(g.length<H)g.unshift(Array(W).fill(0));ln+=k;sc+=10+[0,100,300,500,800][k];lvv=(ln/5|0)+1;sp=Math.max(150,600-lvv*60);clearInterval(tm);tm=setInterval(st,sp);if(sc>bst){bst=sc;try{localStorage.setItem('bp',bst)}catch(e){}}document.getElementById('score1').innerText=sc;document.getElementById('best1').innerText=bst;document.getElementById('level1').innerText=lvv;p=q;q=mk();if(hit()){alert('Game Over! '+sc);location.reload()}}
 function st(){if(paused)return;hit(0,1)?lock():p.y++;dr()}
 function mv(d){if(!hit(d))p.x+=d;dr()}function dn(){hit(0,1)?lock():p.y++;dr()}
 function rot(){let a=p.s[0].map((_,i)=>p.s.map(r=>r[i]).reverse());if(!hit(0,0,a))p.s=a;dr()}
