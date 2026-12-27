@@ -1,12 +1,16 @@
 {
   "name": "Muslim Prayer Pro",
   "short_name": "Prayer Pro",
+  "id": "./index.html",
   "description": "Prayer times, Qibla direction and daily duas for Muslims.",
+  "lang": "en",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#ffffff",
   "theme_color": "#0a5c36",
+  "categories": ["lifestyle", "utilities"],
   "icons": [
     {
       "src": "received_1895326311485968.png",
