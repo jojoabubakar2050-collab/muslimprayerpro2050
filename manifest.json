@@ -1,6 +1,7 @@
 {
   "name": "Muslim Prayer Pro",
   "short_name": "Prayer Pro",
+  "description": "Prayer times, Qibla direction and daily duas for Muslims.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -9,15 +10,15 @@
   "icons": [
     {
       "src": "received_1895326311485968.png",
-      "sizes": "192x192",
+      "sizes": "1024x1024",
       "type": "image/png",
       "purpose": "any"
     },
     {
       "src": "received_1895326311485968.png",
-      "sizes": "512x512",
+      "sizes": "1024x1024",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "maskable"
     }
   ]
 }
